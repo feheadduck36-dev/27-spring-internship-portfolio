@@ -1,0 +1,3114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一亩耘心九华基地 · 业务调研、整体方案与产品需求说明</title>
+  <style>
+    /* ==================== 调研报告基础样式 ==================== */
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    
+
+    .report-container {
+      max-width: 1380px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+      padding: 52px 56px 64px;
+    }
+
+    /* 报告主标题 */
+    .report-header {
+      text-align: center;
+      padding-bottom: 28px;
+      margin-bottom: 38px;
+      border-bottom: 2px solid #1f4d3a;
+    }
+
+    .report-header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: 0.08em;
+    }
+
+    /* 一级章节 */
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: 0.05em;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 20px;
+      border-radius: 3px;
+      background: #1f4d3a;
+    }
+
+    .sub-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #1f4d3a;
+      letter-spacing: 0.03em;
+      margin: 26px 0 14px;
+    }
+
+    .prose p {
+      font-size: 14.5px;
+      color: #334155;
+      margin-bottom: 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 战略与经营卡片 */
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .strategy-card {
+      background: #f8fafc;
+      border: 1px solid #dbe4ea;
+      border-left: 4px solid #1f4d3a;
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+
+    .strategy-card.tactical {
+      border-left-color: #2f6f55;
+    }
+
+    .strategy-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .strategy-card p {
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* =========================================================
+       组织架构图（纯 CSS/HTML，支持实线与虚线分支）
+       ========================================================= */
+    .org-wrap {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 32px 24px 30px;
+      margin: 22px 0 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .org-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: 0.05em;
+      margin-bottom: 26px;
+    }
+
+    .org-tree {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 860px;
+    }
+
+    .org-node {
+      min-width: 168px;
+      padding: 10px 16px;
+      border-radius: 7px;
+      text-align: center;
+      background: #ffffff;
+      border: 1.5px solid #334155;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .org-node.root {
+      background: #1f4d3a;
+      border-color: #1f4d3a;
+      color: #ffffff;
+    }
+
+    .org-node.sector {
+      background: #f4faf6;
+      border: 1.5px solid #2f6f55;
+      color: #143d2c;
+    }
+
+    .org-node.focus {
+      background: #edf6f1;
+      border: 2px solid #1f4d3a;
+      color: #143d2c;
+    }
+
+    .org-node.dashed {
+      border: 1.5px dashed #94a3b8;
+      background: #f8fafc;
+      color: #64748b;
+      box-shadow: none;
+    }
+
+    .org-role {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .org-person {
+      font-size: 12px;
+      margin-top: 2px;
+      opacity: 0.88;
+    }
+
+    .org-vline {
+      width: 1.5px;
+      height: 22px;
+      background: #475569;
+    }
+
+    /* 第一层分支：韩齐（72% 实线左） + 其他基地（28% 虚线右） */
+    .org-hconnector-top {
+      width: 100%;
+      height: 22px;
+      position: relative;
+    }
+
+    .org-h-left-solid {
+      position: absolute;
+      left: 36%;
+      width: 14%;
+      top: 0;
+      height: 22px;
+      border-top: 1.5px solid #475569;
+      border-left: 1.5px solid #475569;
+    }
+
+    .org-h-right-dashed {
+      position: absolute;
+      left: 50%;
+      width: 36%;
+      top: 0;
+      height: 22px;
+      border-top: 1.5px dashed #94a3b8;
+      border-right: 1.5px dashed #94a3b8;
+    }
+
+    .org-level-2 {
+      display: flex;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .org-branch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .org-branch.main-branch {
+      width: 72%;
+    }
+
+    .org-branch.side-branch {
+      width: 28%;
+      padding: 0 8px;
+    }
+
+    .org-branch.side-branch .org-node {
+      min-width: 0;
+      width: 100%;
+      max-width: 196px;
+    }
+
+    /* 第二层分支（韩齐下方）：新农人培训业务板块（66% 实线左） + 其他业务部门（34% 虚线右） */
+    .org-hconnector-l2 {
+      position: relative;
+      width: 100%;
+      height: 22px;
+    }
+
+    .org-l2-left-solid {
+      position: absolute;
+      left: 33%;
+      width: 17%;
+      top: 0;
+      height: 22px;
+      border-top: 1.5px solid #475569;
+      border-left: 1.5px solid #475569;
+    }
+
+    .org-l2-right-dashed {
+      position: absolute;
+      left: 50%;
+      width: 33%;
+      top: 0;
+      height: 22px;
+      border-top: 1.5px dashed #94a3b8;
+      border-right: 1.5px dashed #94a3b8;
+    }
+
+    .org-level-3 {
+      display: flex;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .org-sub-main {
+      width: 66%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .org-sub-side {
+      width: 34%;
+      padding: 0 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .org-sub-side .org-node {
+      min-width: 0;
+      width: 100%;
+    }
+
+    /* 第三层分支（新农人培训业务板块下方）：运营团队（50%） + 授课团队（50%） */
+    .org-hconnector-l3 {
+      position: relative;
+      width: 100%;
+      height: 22px;
+    }
+
+    .org-l3-span {
+      position: absolute;
+      left: 25%;
+      width: 50%;
+      top: 0;
+      height: 22px;
+      border-top: 1.5px solid #475569;
+      border-left: 1.5px solid #475569;
+      border-right: 1.5px solid #475569;
+    }
+
+    .org-leaf-row {
+      display: flex;
+      width: 100%;
+    }
+
+    .org-leaf-col {
+      width: 50%;
+      padding: 0 8px;
+    }
+
+    .org-leaf-col .org-node {
+      min-width: 0;
+      width: 100%;
+      padding: 10px 8px;
+    }
+
+    /* =========================================================
+       图 1：以运营团队为中心的培训业务整体流程图
+       ========================================================= */
+    .figure-block {
+      margin: 24px 0 36px;
+    }
+
+    .figure-heading {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+
+    .overview-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      border: 1.5px solid #334155;
+    }
+
+    .overview-table th,
+    .overview-table td {
+      border: 1px solid #cbd5e1;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .overview-table thead th {
+      background: #1f4d3a;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 13px 10px;
+      letter-spacing: 0.04em;
+      border-color: #2c634c;
+    }
+
+    .overview-table thead th:first-child {
+      width: 150px;
+      background: #173b2c;
+    }
+
+    .overview-table tbody th {
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 16px 10px;
+      letter-spacing: 0.04em;
+      border-right: 1.5px solid #94a3b8;
+    }
+
+    .role-sub {
+      display: block;
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-weight: 400;
+      color: #64748b;
+      letter-spacing: 0.01em;
+    }
+
+    .overview-table tbody td {
+      padding: 14px 12px;
+      background: #ffffff;
+    }
+
+    .overview-table tbody tr.ops-row td {
+      background: #f3f9f5;
+    }
+
+    .ov-node {
+      display: inline-block;
+      width: 100%;
+      padding: 10px 10px;
+      border: 1.2px solid #94a3b8;
+      border-radius: 6px;
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+      letter-spacing: 0.03em;
+      line-height: 1.45;
+    }
+
+    .overview-table tbody tr.ops-row .ov-node {
+      border-color: #2f6f55;
+      color: #143d2c;
+      box-shadow: 0 1px 3px rgba(31, 77, 58, 0.08);
+    }
+
+    .ov-node.is-end {
+      border-radius: 999px;
+      border-color: #475569;
+    }
+
+    .ov-empty {
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    /* =========================================================
+       图 2：运营团队详细业务流程图（带正交箭头连线）
+       ========================================================= */
+    .matrix-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .connector-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      overflow: visible;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      border: 1.5px solid #334155;
+      position: relative;
+      z-index: 1;
+    }
+
+    .matrix-table thead th {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #94a3b8;
+      border-bottom: 1.5px solid #334155;
+      padding: 13px 8px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .matrix-table thead th.corner-cell {
+      width: 74px;
+      background: #e2e8f0;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.4;
+      padding: 10px 6px;
+    }
+
+    .scene-name {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: 0.03em;
+    }
+
+    .scene-sub {
+      display: block;
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-weight: 400;
+      color: #64748b;
+      letter-spacing: 0.01em;
+    }
+
+    .matrix-table tbody th.stage-axis {
+      background: #f8fafc;
+      border: 1px solid #94a3b8;
+      border-right: 1.5px solid #334155;
+      padding: 16px 6px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .stage-axis-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .stage-num {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #ffffff;
+      background: #1f4d3a;
+      letter-spacing: 0.03em;
+    }
+
+    .stage-label {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: 0.22em;
+      line-height: 1.3;
+    }
+
+    /* 留出充足内边距作为正交连线通道，避免任何箭头压字 */
+    .matrix-table tbody td {
+      border: 1px solid #cbd5e1;
+      border-bottom: 1.2px solid #94a3b8;
+      padding: 20px 16px;
+      vertical-align: top;
+      background: #ffffff;
+    }
+
+    .matrix-table tbody tr.stage-alt td {
+      background: #fafcfd;
+    }
+
+    .cell-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .step-box {
+      position: relative;
+      z-index: 2;
+      background: #ffffff;
+      border: 1.2px solid #64748b;
+      border-radius: 6px;
+      padding: 9px 10px;
+    }
+
+    .step-box.is-pill {
+      border-radius: 14px;
+      border-width: 1.5px;
+      border-color: #1f4d3a;
+    }
+
+    .step-box.is-sync {
+      border-style: dashed;
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .step-no {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 3px;
+      background: #1f4d3a;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-box.is-sync .step-no {
+      background: #64748b;
+    }
+
+    .step-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: 0.02em;
+      line-height: 1.35;
+    }
+
+    .step-desc {
+      font-size: 11px;
+      color: #475569;
+      line-height: 1.52;
+      letter-spacing: 0.015em;
+    }
+
+    .return-chip {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: #eef5f1;
+      color: #1f4d3a;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: #64748b;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lg-solid {
+      width: 18px;
+      height: 11px;
+      border: 1.2px solid #64748b;
+      border-radius: 3px;
+      background: #ffffff;
+    }
+
+    .lg-dashed {
+      width: 18px;
+      height: 11px;
+      border: 1.2px dashed #94a3b8;
+      border-radius: 3px;
+      background: #f8fafc;
+    }
+
+    .lg-pill {
+      width: 18px;
+      height: 11px;
+      border: 1.5px solid #1f4d3a;
+      border-radius: 999px;
+      background: #ffffff;
+    }
+
+    .lg-arrow {
+      display: inline-block;
+      width: 22px;
+      height: 0;
+      border-top: 1.5px solid #475569;
+    }
+
+    .lg-arrow-dash {
+      display: inline-block;
+      width: 22px;
+      height: 0;
+      border-top: 1.5px dashed #2f6f55;
+    }
+
+    /* =========================================================
+       四、痛点清单表格、主成因与边界衔接卡片
+       ========================================================= */
+    .pain-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1.2px solid #cbd5e1;
+      font-size: 13px;
+      margin-bottom: 26px;
+    }
+
+    .pain-table thead th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1.5px solid #94a3b8;
+      border-right: 1px solid #cbd5e1;
+      letter-spacing: 0.03em;
+    }
+
+    .pain-table tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      vertical-align: top;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    .pain-table tbody tr:nth-child(even) td {
+      background: #fafcfd;
+    }
+
+    .stage-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1f4d3a;
+      white-space: nowrap;
+    }
+
+    .scope-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .scope-focus {
+      background: #e6f4ec;
+      color: #165239;
+      border: 1px solid #b5dfc7;
+    }
+
+    .scope-out {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #dbe4ea;
+    }
+
+    .cause-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .cause-card {
+      background: #f8fafc;
+      border: 1px solid #dbe4ea;
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .cause-num {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1f4d3a;
+      background: #e6f4ec;
+      padding: 1px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .cause-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .cause-card p {
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.65;
+    }
+
+    /* 边界收敛与方案衔接块 */
+    .bridge-box {
+      border: 1.5px solid #1f4d3a;
+      border-radius: 10px;
+      background: #fbfdfc;
+      padding: 22px 24px;
+    }
+
+    .bridge-intro {
+      font-size: 14px;
+      color: #1e293b;
+      margin-bottom: 18px;
+      line-height: 1.7;
+    }
+
+    .bucket-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .bucket-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .bucket-card.primary {
+      border: 1.5px solid #1f4d3a;
+      background: #f4faf6;
+    }
+
+    .bucket-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .bucket-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .bucket-card.primary .bucket-title {
+      color: #143d2c;
+    }
+
+    .bucket-card ul {
+      padding-left: 18px;
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.7;
+    }
+
+    .bucket-card li {
+      margin-bottom: 6px;
+    }
+
+    .bucket-card li:last-child {
+      margin-bottom: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .report-container {
+        border: none;
+        box-shadow: none;
+        padding: 16px 20px;
+      }
+    }
+  
+
+    /* ==================== 连续长文档统一视觉规范 ==================== */
+    :root {
+      --forest-950: #0d241b;
+      --forest-900: #143628;
+      --forest-800: #1f4d3a;
+      --forest-100: #e6f4ec;
+      --forest-200: #b5dfc7;
+      --slate-950: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --nav-h: 54px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f1f4f6;
+      color: #1e293b;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.75;
+      letter-spacing: 0.02em;
+      padding: calc(var(--nav-h) + 28px) 24px 80px;
+    }
+
+    /* 顶部轻量化锚点导览条（仅作快速定位，不隐藏任何内容） */
+    .sticky-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      background: rgba(20, 54, 40, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 3px 16px rgba(13, 36, 27, 0.18);
+      z-index: 1000;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 28px;
+      gap: 16px;
+    }
+
+    .bar-brand {
+      justify-self: start;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .bar-links {
+      justify-self: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    @media (max-width: 980px) {
+      .sticky-bar {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .bar-brand {
+        display: none;
+      }
+    }
+
+    .bar-link {
+      text-decoration: none;
+      color: rgba(241, 245, 249, 0.85);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 7px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .bar-link:hover,
+    .bar-link.active {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .bar-print {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f1f5f9;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .bar-print:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    /* 连续章节大卡片 */
+    .chapter-sheet {
+      max-width: 1380px;
+      margin: 0 auto 32px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+      padding: 52px 56px 60px;
+      scroll-margin-top: calc(var(--nav-h) + 18px);
+    }
+
+    .chapter-sheet:last-of-type {
+      margin-bottom: 0;
+    }
+
+    /* 产品定位三卡片 */
+    .pos-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1.2fr;
+      gap: 16px;
+    }
+
+    .pos-card {
+      background: #f8fafc;
+      border: 1px solid #dbe4ea;
+      border-top: 3px solid #1f4d3a;
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+
+    .pos-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1f4d3a;
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
+    }
+
+    .pos-card p, .pos-card li {
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.72;
+    }
+
+    .pos-card ol {
+      padding-left: 18px;
+    }
+
+    .pos-card li {
+      margin-bottom: 5px;
+    }
+
+    .pos-note {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    /* 数据梳理表与 ER 图 */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1.2px solid #cbd5e1;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    .data-table thead th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1.5px solid #94a3b8;
+      border-right: 1px solid #cbd5e1;
+    }
+
+    .data-table tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      vertical-align: top;
+      color: #334155;
+      line-height: 1.62;
+    }
+
+    .data-table tbody tr:nth-child(even) td {
+      background: #fafcfd;
+    }
+
+    .type-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .type-master { background: #e6f4ec; color: #165239; border: 1px solid #b5dfc7; }
+    .type-tx { background: #e8f1fb; color: #1e4b85; border: 1px solid #bfd7f4; }
+    .type-raw { background: #fef3e2; color: #925210; border: 1px solid #f4d3a1; }
+
+    .er-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .er-tip {
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    .zoom-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .zoom-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .zoom-btn.active {
+      background: #ffffff;
+      color: #1f4d3a;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+
+    .diagram-frame, .er-wrap {
+      border: 1px solid #dbe4ea;
+      border-radius: 10px;
+      background: #fcfdfe;
+      padding: 18px 16px 16px;
+      overflow-x: auto;
+    }
+
+    .diagram-svg, .er-svg {
+      display: block;
+      width: 100%;
+      min-width: 1080px;
+      height: auto;
+      transition: width 0.2s ease;
+    }
+
+    .er-wrap.zoom-100 .er-svg { width: 1240px; max-width: none; }
+    .er-wrap.zoom-125 .er-svg { width: 1550px; max-width: none; }
+
+    /* 实施阶段 4 卡片 */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .road-card {
+      background: #ffffff;
+      border: 1px solid #dbe4ea;
+      border-radius: 9px;
+      padding: 16px 18px;
+    }
+
+    .road-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 5px;
+    }
+
+    .road-p0 { background: #fef3e2; color: #9a3412; border: 1px solid #fed7aa; }
+    .road-p1 { background: #e6f4ec; color: #165239; border: 1px solid #b5dfc7; }
+    .road-p2 { background: #e8f1fb; color: #1e4b85; border: 1px solid #bfd7f4; }
+    .road-p3 { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+
+    .road-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 8px;
+    }
+
+    .road-list {
+      padding-left: 16px;
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.65;
+      margin-top: 8px;
+    }
+
+    /* ==================== 第三部分：产品需求说明（飞书原型入口 + 内置滚动需求表） ==================== */
+    .proto-notice {
+      background: #f4faf6;
+      border: 1px solid #b5dfc7;
+      border-left: 4px solid #1f4d3a;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      font-size: 13.8px;
+      color: #1e293b;
+      line-height: 1.72;
+    }
+
+    .feishu-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .feishu-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-decoration: none;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 18px 22px;
+      transition: all 0.16s ease;
+    }
+
+    .feishu-card:hover {
+      border-color: #1f4d3a;
+      background: #f8fcfa;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(31, 77, 58, 0.08);
+    }
+
+    .fc-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .fc-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e6f4ec;
+      color: #165239;
+      border: 1px solid #b5dfc7;
+    }
+
+    .fc-tag.app {
+      background: #e8f1fb;
+      color: #1e4b85;
+      border-color: #bfd7f4;
+    }
+
+    .fc-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+
+    .fc-desc {
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    .fc-arrow {
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1f4d3a;
+      background: #f1f5f9;
+      padding: 7px 13px;
+      border-radius: 7px;
+    }
+
+    /* 内置可滚动需求表视口 */
+    .prd-viewer {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .prd-viewer-bar {
+      background: #f1f5f9;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .prd-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .prd-bar-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-right: 4px;
+    }
+
+    .prd-jump {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 11.8px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .prd-jump:hover {
+      border-color: #1f4d3a;
+      color: #1f4d3a;
+      background: #f4faf6;
+    }
+
+    .prd-expand-btn {
+      appearance: none;
+      border: 1px solid #1f4d3a;
+      background: #ffffff;
+      color: #1f4d3a;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .prd-expand-btn:hover {
+      background: #1f4d3a;
+      color: #ffffff;
+    }
+
+    .prd-scroll-body {
+      height: 680px;
+      overflow-y: auto;
+      padding: 24px 28px 36px;
+      scroll-behavior: smooth;
+    }
+
+    .prd-viewer.expanded .prd-scroll-body {
+      height: auto;
+      max-height: none;
+      overflow-y: visible;
+    }
+
+    .prd-note {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid #64748b;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 12.8px;
+      color: #475569;
+      margin-bottom: 18px;
+      line-height: 1.65;
+    }
+
+    .prd-note a {
+      color: #1f4d3a;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .prd-note a:hover {
+      text-decoration: underline;
+    }
+
+    .prd-h2 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 26px 0 12px;
+      padding-bottom: 7px;
+      border-bottom: 1.5px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prd-h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      border-radius: 2px;
+      background: #1f4d3a;
+    }
+
+    .prd-h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #143d2c;
+      margin: 18px 0 8px;
+    }
+
+    .prd-h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin: 14px 0 8px;
+    }
+
+    .prd-p {
+      font-size: 13px;
+      color: #334155;
+      margin-bottom: 10px;
+      line-height: 1.68;
+    }
+
+    .prd-list, .prd-ol {
+      padding-left: 20px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.68;
+    }
+
+    .prd-list li, .prd-ol li {
+      margin-bottom: 5px;
+    }
+
+    .prd-list li.sub-li {
+      margin-left: 18px;
+      list-style-type: circle;
+    }
+
+    .prd-table-wrap {
+      overflow-x: auto;
+      margin-bottom: 16px;
+    }
+
+    .prd-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #cbd5e1;
+      font-size: 12.5px;
+    }
+
+    .prd-table thead th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 11px;
+      border-bottom: 1.5px solid #94a3b8;
+      border-right: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .prd-table tbody td {
+      padding: 8px 11px;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      vertical-align: top;
+      color: #334155;
+      line-height: 1.58;
+    }
+
+    .prd-table tbody tr:nth-child(even) td {
+      background: #fafcfd;
+    }
+
+    .prd-scroll-body code {
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    @media (max-width: 1080px) {
+      .chapter-sheet { padding: 28px 22px 36px; }
+      .pos-grid, .feishu-cards { grid-template-columns: 1fr; }
+      .roadmap-grid { grid-template-columns: repeat(2, 1fr); }
+      .bar-brand span { display: none; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .sticky-bar, .er-toolbar, .prd-viewer-bar { display: none !important; }
+      .chapter-sheet { border: none; box-shadow: none; padding: 14px 16px; margin-bottom: 24px; }
+      .prd-scroll-body { height: auto !important; overflow: visible !important; padding: 0; }
+      .prd-viewer { border: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== 顶部轻量锚点导览条 ==================== -->
+  <header class="sticky-bar">
+    <div class="bar-brand">一亩耘心九华基地 <span>· 新农人培训业务数字化方案</span></div>
+    <nav class="bar-links" aria-label="章节快速定位">
+      <a class="bar-link" href="#ch-survey">一、业务调研报告</a>
+      <a class="bar-link" href="#ch-design">二、整体方案设计</a>
+      <a class="bar-link" href="#ch-prd">三、产品需求说明</a>
+    </nav>
+  </header>
+
+  <!-- ==================== 第一部分：一亩耘心九华基地业务调研报告 ==================== -->
+  <section id="ch-survey" class="report-container chapter-sheet">
+    <header class="report-header">
+      <h1>业务调研报告</h1>
+    </header>
+
+    <!-- ==================== 一、项目背景 ==================== -->
+    <section class="section">
+      <h2 class="section-title">一、项目背景</h2>
+      <div class="prose">
+        <p>衢州一亩耘心农业开发有限公司是创立于2015年的生态农业品牌，以有机农法为核心，主营B2B技术培训、农资售卖、农场孵化与供应链对接服务。</p>
+        <p>面对中国有机消费市场突破1500亿元，但初级生态农场极度分散且人才稀缺的行业挑战，2025年一亩耘心于衢州九华乡落地新基地。该基地作为“生态新农业孵化器”，依托300万自媒体粉丝开展半公益培训，将感兴趣的农场主和创业者转化为长期客户或合作伙伴，建立分布式生态农业联盟。</p>
+        <p>目前一亩耘心九华基地已开展18期培训，孵化80余个生态农场。但随着业务发展，缺乏数字化系统支撑的隐患日益凸显，需要数字化升级来提升业务效率、控制经营风险。</p>
+      </div>
+    </section>
+
+    <!-- ==================== 二、业务定位 ==================== -->
+    <section class="section">
+      <h2 class="section-title">二、业务定位</h2>
+
+      <div class="strategy-grid">
+        <div class="strategy-card">
+          <div class="strategy-label">战略目标（企业负责人王劲）</div>
+          <p>充分利用九华作为全国生态农业高地与青年入乡示范基地的政策及产业集聚优势，以半公益培训为人才与客户入口，持续扩大孵化规模，推动一亩耘心从区域示范基地升级为全国性生态农业赋能平台。</p>
+        </div>
+        <div class="strategy-card tactical">
+          <div class="strategy-label">经营策略（九华基地负责人韩齐）</div>
+          <p>一方面横向拓展课程矩阵，在现有公益基础班之外增设稻螺共生等细分进阶课程，承接多样化需求、提升客户转化与复购空间；另一方面，在不增加人力成本的条件下，通过引入轻量化、低维护成本的数字化手段提高运营人员的作业效率。</p>
+        </div>
+      </div>
+
+      <!-- 组织架构图 -->
+      <div class="org-wrap">
+        <div class="org-title">组织架构图</div>
+        <div class="org-tree">
+          <!-- 顶层：王劲 -->
+          <div class="org-node root">
+            <div class="org-role">企业负责人</div>
+            <div class="org-person">王劲</div>
+          </div>
+          <div class="org-vline"></div>
+
+          <!-- 第一层分叉线：左实线连韩齐，右虚线连其他基地 -->
+          <div class="org-hconnector-top">
+            <div class="org-h-left-solid"></div>
+            <div class="org-h-right-dashed"></div>
+          </div>
+
+          <div class="org-level-2">
+            <!-- 左主分支：韩齐及下属 -->
+            <div class="org-branch main-branch">
+              <div class="org-node">
+                <div class="org-role">九华基地负责人</div>
+                <div class="org-person">韩齐</div>
+              </div>
+              <div class="org-vline"></div>
+
+              <!-- 第二层分叉线：左实线连新农人培训业务板块，右虚线连其他业务部门 -->
+              <div class="org-hconnector-l2">
+                <div class="org-l2-left-solid"></div>
+                <div class="org-l2-right-dashed"></div>
+              </div>
+
+              <div class="org-level-3">
+                <!-- 新农人培训业务板块 -->
+                <div class="org-sub-main">
+                  <div class="org-node sector">
+                    <div class="org-role">新农人培训业务板块</div>
+                  </div>
+                  <div class="org-vline"></div>
+
+                  <!-- 第三层分叉线：运营团队 & 授课团队 -->
+                  <div class="org-hconnector-l3">
+                    <div class="org-l3-span"></div>
+                  </div>
+                  <div class="org-leaf-row">
+                    <div class="org-leaf-col">
+                      <div class="org-node focus">
+                        <div class="org-role">运营团队</div>
+                        <div class="org-person">2人（核心瓶颈）</div>
+                      </div>
+                    </div>
+                    <div class="org-leaf-col">
+                      <div class="org-node">
+                        <div class="org-role">授课团队</div>
+                        <div class="org-person">田间与课堂教学</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 虚线分支：其他业务部门 -->
+                <div class="org-sub-side">
+                  <div class="org-node dashed">
+                    <div class="org-role">其他业务部门</div>
+                    <div class="org-person">农资 / 孵化 / 供应链</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 右虚线分支：其他基地 -->
+            <div class="org-branch side-branch">
+              <div class="org-node dashed">
+                <div class="org-role">其他基地</div>
+                <div class="org-person">非本次调研重点</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>调研发现，基地仅有的 2 名运营身兼自媒体获客、线索跟进与营地辅助等职责，其人效既决定课程扩容后需求端能否承接，也直接关乎交付质量。因此运营团队是上层目标落地的核心瓶颈，下文将聚焦拆解其业务流程。</p>
+      </div>
+    </section>
+
+    <!-- ==================== 三、业务流程拆解 ==================== -->
+    <section class="section">
+      <h2 class="section-title">三、业务流程拆解</h2>
+
+      <!-- 图 1 -->
+      <div class="figure-block">
+        <h3 class="figure-heading">以运营团队为中心的培训业务整体流程图</h3>
+        <table class="overview-table">
+          <thead>
+            <tr>
+              <th>角色 \ 阶段</th>
+              <th>阶段 1：公域获客</th>
+              <th>阶段 2：线索入池</th>
+              <th>阶段 3：意向转化</th>
+              <th>阶段 4：营期履约</th>
+              <th>阶段 5：结业转化</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>参训学员</th>
+              <td><span class="ov-node">咨询触达与私域沉淀</span></td>
+              <td><span class="ov-node">表单留资</span></td>
+              <td><span class="ov-node">排期确认与缴费锁席</span></td>
+              <td><span class="ov-node">入营报到与参训</span></td>
+              <td><span class="ov-node is-end">合作签约</span></td>
+            </tr>
+            <tr class="ops-row">
+              <th>运营团队</th>
+              <td><span class="ov-node">内容投放与私域引流</span></td>
+              <td><span class="ov-node">线索归集与清洗建档</span></td>
+              <td><span class="ov-node">线索筛选、跟进与入班</span></td>
+              <td><span class="ov-node">房态调度与班务执行</span></td>
+              <td><span class="ov-node is-end">离营交接、归档与客户移交</span></td>
+            </tr>
+            <tr>
+              <th>授课团队</th>
+              <td><span class="ov-empty">—</span></td>
+              <td><span class="ov-empty">—</span></td>
+              <td><span class="ov-node">拟定准入标准</span></td>
+              <td><span class="ov-node">实训教学交付</span></td>
+              <td><span class="ov-node is-end">结业评估与商务签约</span></td>
+            </tr>
+            <tr>
+              <th>其他业务部门<span class="role-sub">农资 / 孵化 / 供应链</span></th>
+              <td><span class="ov-empty">—</span></td>
+              <td><span class="ov-empty">—</span></td>
+              <td><span class="ov-empty">—</span></td>
+              <td><span class="ov-empty">—</span></td>
+              <td><span class="ov-node is-end">承接签约名单与后续服务</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 图 2：运营团队详细业务流程图（带正交箭头连线） -->
+      <div class="figure-block">
+        <h3 class="figure-heading">运营团队详细业务流程图</h3>
+
+        <div class="matrix-wrap" id="matrixWrap">
+          <svg class="connector-svg" id="connectorSvg">
+            <defs>
+              <marker id="arrowMain" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"></path>
+              </marker>
+              <marker id="arrowSync" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2f6f55"></path>
+              </marker>
+            </defs>
+          </svg>
+
+          <table class="matrix-table" id="matrixTable">
+            <thead>
+              <tr>
+                <th class="corner-cell">阶段 \ 场景</th>
+                <th>
+                  <span class="scene-name">公域自媒体平台</span>
+                  <span class="scene-sub">抖音 / 视频号等后台与消息端</span>
+                </th>
+                <th>
+                  <span class="scene-name">内容制作与本地存储</span>
+                  <span class="scene-sub">剪映 / 本地及移动硬盘 / 文档</span>
+                </th>
+                <th>
+                  <span class="scene-name">企业微信与电话</span>
+                  <span class="scene-sub">私聊 / 企微朋友圈 / 班级群 / 电话</span>
+                </th>
+                <th>
+                  <span class="scene-name">问卷星后台</span>
+                  <span class="scene-sub">线上留资表单</span>
+                </th>
+                <th>
+                  <span class="scene-name">本地 Excel 与纸质本</span>
+                  <span class="scene-sub">总表 / 筛查备注 / 排房表 / 台账</span>
+                </th>
+                <th>
+                  <span class="scene-name">线下现场</span>
+                  <span class="scene-sub">大院 / 田间课堂 / 手机与相机</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <!-- 阶段 1 -->
+              <tr>
+                <th class="stage-axis">
+                  <div class="stage-axis-inner">
+                    <span class="stage-num">阶段 1</span>
+                    <span class="stage-label">公域获客</span>
+                  </div>
+                </th>
+                <td>
+                  <div class="cell-stack">
+                    <div class="step-box is-pill" id="n01">
+                      <div class="step-head"><span class="step-no">01</span><span class="step-title">选题策划</span></div>
+                      <div class="step-desc">复盘历史内容数据，结合农事节点与热点定纪实选题及脚本方向。</div>
+                    </div>
+                    <div class="step-box" id="n03">
+                      <div class="step-head"><span class="step-no">03</span><span class="step-title">多平台分发</span></div>
+                      <div class="step-desc">逐一登录 5 个公域账号，上传成片并配置标题标签发布。</div>
+                    </div>
+                    <div class="step-box" id="n04">
+                      <div class="step-head"><span class="step-no">04</span><span class="step-title">被动私信承接</span></div>
+                      <div class="step-desc">响应主动私信咨询（公域客服答疑），发送项目简介与引流二维码。</div>
+                    </div>
+                    <div class="step-box" id="n05">
+                      <div class="step-head"><span class="step-no">05</span><span class="step-title">互动线索触达</span></div>
+                      <div class="step-desc">筛选点赞、收藏、评论用户，主动发起私信发送简介与二维码。</div>
+                    </div>
+                    <div class="step-box" id="n06">
+                      <div class="step-head"><span class="step-no">06</span><span class="step-title">潜在客户拓客</span></div>
+                      <div class="step-desc">检索农场等潜客账号，通过互动关注建立触达并私信发送二维码。</div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-stack">
+                    <div class="step-box" id="n02">
+                      <div class="step-head"><span class="step-no">02</span><span class="step-title">视频剪辑</span></div>
+                      <div class="step-desc">从本地硬盘调取既有素材原片，在剪映完成粗剪、字幕配乐与封面包装。</div>
+                    </div>
+                  </div>
+                </td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+
+              <!-- 阶段 2 -->
+              <tr class="stage-alt">
+                <th class="stage-axis">
+                  <div class="stage-axis-inner">
+                    <span class="stage-num">阶段 2</span>
+                    <span class="stage-label">线索入池</span>
+                  </div>
+                </th>
+                <td></td>
+                <td></td>
+                <td>
+                  <div class="cell-stack">
+                    <div class="step-box" id="n07">
+                      <div class="step-head"><span class="step-no">07</span><span class="step-title">私域承接与服务介绍</span></div>
+                      <div class="step-desc">通过企微好友申请，进行初步答疑并介绍基地业务与培训服务。</div>
+                    </div>
+                    <div class="step-box" id="n08">
+                      <div class="step-head"><span class="step-no">08</span><span class="step-title">资料派发与留资引导</span></div>
+                      <div class="step-desc">赠送入门文档等资料福利，引导客户填写问卷星留资表单。</div>
+                    </div>
+                    <div class="step-box" id="n09">
+                      <div class="step-head"><span class="step-no">09</span><span class="step-title">未留资好友持续培育</span></div>
+                      <div class="step-desc">通过企微朋友圈及不定期私聊介绍项目，鼓励观望好友完成表单留资。</div>
+                    </div>
+                    <div class="step-box" id="n11">
+                      <div class="step-head"><span class="step-no">11</span><span class="step-title">未留资线索补充记录</span></div>
+                      <div class="step-desc">收集未填表客户的企微与自媒体账号，结合朋友圈分析补充基础背景。</div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-stack">
+                    <div class="step-box" id="n10">
+                      <div class="step-head"><span class="step-no">10</span><span class="step-title">留资表单导出</span></div>
+                      <div class="step-desc">定期从问卷星后台导出新增留资表单数据。</div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-stack">
+                    <div class="step-box is-sync" id="n10b">
+                      <div class="step-head"><span class="step-no">10'</span><span class="step-title">汇总至本地总表</span></div>
+                      <div class="step-desc">将问卷星导出表与未留资线索手工合并至本地总表。</div>
+                    </div>
+                    <div class="step-box" id="n12">
+                      <div class="step-head"><span class="step-no">12</span><span class="step-title">身份核对与去重标记</span></div>
+                      <div class="step-desc">比对历史留资及已参训名单，排查同人多填、跨表重复并标记老学员。</div>
+                    </div>
+                    <div class="step-box" id="n13">
+                      <div class="step-head"><span class="step-no">13</span><span class="step-title">背景提炼与备注建档</span></div>
+                      <div class="step-desc">通读农作经验、农场情况、难题与诉求长文本，手写提炼备注完成建档。</div>
+                    </div>
+                  </div>
+                </td>
+                <td></td>
+              </tr>
+
+              <!-- 阶段 3 -->
+              <tr>
+                <th class="stage-axis">
+                  <div class="stage-axis-inner">
+                    <span class="stage-num">阶段 3</span>
+                    <span class="stage-label">意向转化</span>
+                  </div>
+                </th>
+                <td></td>
+                <td></td>
+                <td>
+                  <div class="cell-stack">
+                    <div class="step-box" id="n14">
+                      <div class="step-head"><span class="step-no">14</span><span class="step-title">确认本期招生标准</span></div>
+                      <div class="step-desc">与授课团队确认本期排期、内容微调方向、招收名额及目标画像（含线下口头沟通）。</div>
+                    </div>
+                    <div class="step-box" id="n16">
+                      <div class="step-head"><span class="step-no">16</span><span class="step-title">首轮建联与课程推销</span></div>
+                      <div class="step-desc">逐一联系初筛通过的新线索，介绍本期安排与收费机制，探询参训意愿。</div>
+                    </div>
+                    <div class="step-box" id="n17">
+                      <div class="step-head"><span class="step-no">17</span><span class="step-title">犹豫及改期线索再激活</span></div>
+                      <div class="step-desc">新期开班前定期回访当期犹豫或往期暂缓/改期线索，开展二次推销。</div>
+                    </div>
+                    <div class="step-box" id="n18">
+                      <div class="step-head"><span class="step-no">18</span><span class="step-title">档期确认与变动沟通</span></div>
+                      <div class="step-desc">与意向学员反复敲定到离营日期，沟通并响应临时取消或改期变动。</div>
+                    </div>
+                    <div class="step-box" id="n19">
+                      <div class="step-head"><span class="step-no">19</span><span class="step-title">食宿费收款</span></div>
+                      <div class="step-desc">向确认参训学员发送收款码收取食宿费用，并核对到账记录。</div>
+                    </div>
+                    <div class="step-box" id="n20">
+                      <div class="step-head"><span class="step-no">20</span><span class="step-title">建群入班</span></div>
+                      <div class="step-desc">将已缴费锁席学员拉入本期班级群，固定最终参训花名册。</div>
+                    </div>
+                  </div>
+                </td>
+                <td></td>
+                <td>
+                  <div class="cell-stack">
+                    <div class="step-box" id="n15">
+                      <div class="step-head"><span class="step-no">15</span><span class="step-title">人工筛查拟邀约名单</span></div>
+                      <div class="step-desc">结合地区、农业背景与备注按本期标准筛选人选，手动过滤往期已参训老学员。</div>
+                    </div>
+                    <div class="step-box is-sync" id="n16b">
+                      <div class="step-head"><span class="step-no">16'-19'</span><span class="step-title">跟进记录与核销台账</span></div>
+                      <div class="step-desc">随企微及电话沟通进度，反复手工回写跟进反馈、档期取消/改期状态，并与财务核销收款台账。</div>
+                    </div>
+                  </div>
+                </td>
+                <td></td>
+              </tr>
+
+              <!-- 阶段 4 -->
+              <tr class="stage-alt">
+                <th class="stage-axis">
+                  <div class="stage-axis-inner">
+                    <span class="stage-num">阶段 4</span>
+                    <span class="stage-label">营期履约</span>
+                  </div>
+                </th>
+                <td></td>
+                <td>
+                  <div class="cell-stack">
+                    <div class="step-box" id="n26">
+                      <div class="step-head"><span class="step-no">26</span><span class="step-title">原片导出与本地归档</span></div>
+                      <div class="step-desc">将每日拍摄的原始视频与图片导出备份至本地硬盘或移动硬盘。</div>
+                      <span class="return-chip">↩ 回流至 02 视频剪辑</span>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-stack">
+                    <div class="step-box is-sync" id="n21b">
+                      <div class="step-head"><span class="step-no">21'</span><span class="step-title">宿管房态协同</span></div>
+                      <div class="step-desc">与宿管方核对同期共用床位占用及突发插单情况。</div>
+                    </div>
+                    <div class="step-box" id="n23">
+                      <div class="step-head"><span class="step-no">23</span><span class="step-title">班群通知与日程协同</span></div>
+                      <div class="step-desc">在班级群发布每日课表、集合与农事安排，衔接授课团队与学员沟通。</div>
+                    </div>
+                  </div>
+                </td>
+                <td></td>
+                <td>
+                  <div class="cell-stack">
+                    <div class="step-box" id="n21">
+                      <div class="step-head"><span class="step-no">21</span><span class="step-title">房态核对与预排房</span></div>
+                      <div class="step-desc">依据花名册（性别、同行关系、到离营日期）与空床情况，手工完成预排房。</div>
+                    </div>
+                    <div class="step-box is-sync" id="n22b">
+                      <div class="step-head"><span class="step-no">22'</span><span class="step-title">房态动态调整登记</span></div>
+                      <div class="step-desc">响应晚到、早退、换房及临时插单变动，实时核对空床并手工更新床位表。</div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-stack">
+                    <div class="step-box" id="n22">
+                      <div class="step-head"><span class="step-no">22</span><span class="step-title">报到入住与现场调房</span></div>
+                      <div class="step-desc">开营日接待学员报到并引导入住，营期内处理现场临时换房与入住变动。</div>
+                    </div>
+                    <div class="step-box" id="n24">
+                      <div class="step-head"><span class="step-no">24</span><span class="step-title">物料筹备与餐饮后勤</span></div>
+                      <div class="step-desc">统筹实训物料分发、农具物资搬运及每日餐饮预订，响应日常后勤需求。</div>
+                    </div>
+                    <div class="step-box" id="n25">
+                      <div class="step-head"><span class="step-no">25</span><span class="step-title">纪实素材现场拍摄</span></div>
+                      <div class="step-desc">使用手机/相机跟拍田间实操、课堂授课精彩片段及学员访谈。</div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 阶段 5 -->
+              <tr>
+                <th class="stage-axis">
+                  <div class="stage-axis-inner">
+                    <span class="stage-num">阶段 5</span>
+                    <span class="stage-label">结业转化</span>
+                  </div>
+                </th>
+                <td></td>
+                <td></td>
+                <td>
+                  <div class="cell-stack">
+                    <div class="step-box is-sync" id="n27b">
+                      <div class="step-head"><span class="step-no">27'</span><span class="step-title">宿管退房与差额核对</span></div>
+                      <div class="step-desc">企微对接宿管确认退房、释放床位，并核对早退或延住产生的食宿费用变动。</div>
+                    </div>
+                  </div>
+                </td>
+                <td></td>
+                <td>
+                  <div class="cell-stack">
+                    <div class="step-box is-pill" id="n28">
+                      <div class="step-head"><span class="step-no">28</span><span class="step-title">结业归档与签约移交</span></div>
+                      <div class="step-desc">在本地表格更新本期参训及结业名单供后续查阅，并将签约客户数据移交农资、孵化及供应链等其他业务部门承接后续服务。</div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-stack">
+                    <div class="step-box" id="n27">
+                      <div class="step-head"><span class="step-no">27</span><span class="step-title">退房核查与离营交接</span></div>
+                      <div class="step-desc">学员离营当日现场核对退房情况，完成离营交接。</div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <div class="legend-bar">
+          <span class="legend-item"><i class="lg-pill"></i> 起点 / 终点节点</span>
+          <span class="legend-item"><i class="lg-solid"></i> 主作业节点（01–28）</span>
+          <span class="legend-item"><i class="lg-dashed"></i> 跨场景同步 / 手工回写节点</span>
+          <span class="legend-item"><i class="lg-arrow"></i> 主流程流向</span>
+          <span class="legend-item"><i class="lg-arrow-dash"></i> 跨场景手工同步 / 协同</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 四、业务痛点与改造边界 ==================== -->
+    <section class="section">
+      <h2 class="section-title">四、业务痛点与改造边界分析</h2>
+
+      <h3 class="sub-title">4.1 单步骤业务痛点清单（01–28 步）</h3>
+      <table class="pain-table">
+        <thead>
+          <tr>
+            <th style="width: 13%;">阶段</th>
+            <th style="width: 22%;">步骤编号与动作</th>
+            <th style="width: 52%;">业务痛点</th>
+            <th style="width: 13%;">改造范围</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="stage-pill">阶段 1：公域获客</span></td>
+            <td><strong>01 选题策划</strong></td>
+            <td>选题主要凭个人主观感觉，内容表现好坏难以沉淀为可复用的经验，爆款产出不稳定</td>
+            <td><span class="scope-badge scope-out">非工作重点</span></td>
+          </tr>
+          <tr>
+            <td><span class="stage-pill">阶段 1：公域获客</span></td>
+            <td><strong>02 视频剪辑</strong></td>
+            <td>历史原片散落杂乱、找片耗时长；粗剪、字幕与包装高度重复且依赖个人熟练度，单条成片周期长、产能受限</td>
+            <td><span class="scope-badge scope-out">非工作重点</span></td>
+          </tr>
+          <tr>
+            <td><span class="stage-pill">阶段 1：公域获客</span></td>
+            <td><strong>03 多平台分发</strong></td>
+            <td>无</td>
+            <td><span class="scope-badge scope-out">非工作重点</span></td>
+          </tr>
+          <tr>
+            <td><span class="stage-pill">阶段 1：公域获客</span></td>
+            <td><strong>04–06 私域引流</strong>（被动私信 / 互动触达 / 潜客拓客）</td>
+            <td>每天需持续高频人工回私信、翻评、搜号并沟通；容易回复不及时，碎片化作业打断其他工作节奏</td>
+            <td><span class="scope-badge scope-out">非工作重点</span></td>
+          </tr>
+          <tr>
+            <td><span class="stage-pill">阶段 2：线索入池</span></td>
+            <td><strong>07–09 私域承接、资料派发与未留资培育</strong></td>
+            <td>企微端大量重复解答同类基础咨询；已加好友但未填表的观望客户容易沉没在聊天列表里，后续培育凭运营记忆，容易流失客户</td>
+            <td><span class="scope-badge scope-focus">本次工作重点</span></td>
+          </tr>
+          <tr>
+            <td><span class="stage-pill">阶段 2：线索入池</span></td>
+            <td><strong>10 留资表单导出与汇总</strong></td>
+            <td>问卷星与本地 Excel 打表未打通，手动操作繁琐</td>
+            <td><span class="scope-badge scope-focus">本次工作重点</span></td>
+          </tr>
+          <tr>
+            <td><span class="stage-pill">阶段 2：线索入池</span></td>
+            <td><strong>11 未留资线索补充记录</strong></td>
+            <td>未填表客户仅留有企微号，运营需手动拼凑背景，单人信息采集耗时高且资料依然残缺</td>
+            <td><span class="scope-badge scope-focus">本次工作重点</span></td>
+          </tr>
+          <tr>
+            <td><span class="stage-pill">阶段 2：线索入池</span></td>
+            <td><strong>12 身份核对与去重标记</strong></td>
+            <td>同人跨时段、跨问卷多次提交或更换手机/微信时，容易出现标记错漏</td>
+            <td><span class="scope-badge scope-focus">本次工作重点</span></td>
+          </tr>
+          <tr>
+            <td><span class="stage-pill">阶段 2：线索入池</span></td>
+            <td><strong>13 背景提炼与备注建档</strong></td>
+            <td>人工逐条通读并提炼手写备注耗时极长；部分字段非必填导致信息残缺，难以快速评估客户价值</td>
+            <td><span class="scope-badge scope-focus">本次工作重点</span></td>
+          </tr>
+          <tr>
+            <td><span class="stage-pill">阶段 3：意向转化</span></td>
+            <td><strong>14 确认本期招生标准</strong></td>
+            <td>无</td>
+            <td><span class="scope-badge scope-out">非工作重点</span></td>
+          </tr>
+          <tr>
+            <td><span class="stage-pill">阶段 3：意向转化</span></td>
+            <td><strong>15 人工筛查拟邀约名单</strong></td>
+            <td>手动从非标准化的背景数据中筛选客户，耗时费力；新报名者与已参训老学员混杂在同一张大表中，肉眼翻查备注效率低，常误联已学过的老学员；后续扩课后手工筛查将直接超负荷</td>
+            <td><span class="scope-badge scope-focus">本次工作重点</span></td>
+          </tr>
+          <tr>
+            <td><span class="stage-pill">阶段 3：意向转化</span></td>
+            <td><strong>16–17 首轮建联与犹豫/改期线索再激活</strong></td>
+            <td>面对数千条存量线索，运营每天难以快速判断“今天该优先联系谁、谁上期犹豫说下期再来”，全靠手动标记与反复翻表，高意向及回流线索极易遗漏</td>
+            <td><span class="scope-badge scope-focus">本次工作重点</span></td>
+          </tr>
+          <tr>
+            <td><span class="stage-pill">阶段 3：意向转化</span></td>
+            <td><strong>18 档期确认与变动记录</strong></td>
+            <td>学员档期反复变卦（确认后临时取消或改期），运营需多次往返沟通并手动修改名册，容易导致后续流程返工</td>
+            <td><span class="scope-badge scope-out">非工作重点</span></td>
+          </tr>
+          <tr>
+            <td><span class="stage-pill">阶段 3：意向转化</span></td>
+            <td><strong>19–20 食宿费收款核对与建群入班</strong></td>
+            <td>无</td>
+            <td><span class="scope-badge scope-out">非工作重点</span></td>
+          </tr>
+          <tr>
+            <td><span class="stage-pill">阶段 4：营期履约</span></td>
+            <td><strong>21 房态核对与预排房</strong></td>
+            <td>大院床位需同时承接学员与周边合作企业（绿手指）散客；手工统筹性别、同行关系、入住日期及各方空床占用，较为繁琐复杂</td>
+            <td><span class="scope-badge scope-focus">本次工作重点</span></td>
+          </tr>
+          <tr>
+            <td><span class="stage-pill">阶段 4：营期履约</span></td>
+            <td><strong>22 报到入住与动态调房</strong></td>
+            <td>营期内晚到、早退、换房及散客临时插单频发，现场难以即时摸清各日空床，运营需与宿管反复微信核对并手改表格，响应慢且易出错</td>
+            <td><span class="scope-badge scope-focus">本次工作重点</span></td>
+          </tr>
+          <tr>
+            <td><span class="stage-pill">阶段 4：营期履约</span></td>
+            <td><strong>23–24 班群通知与物料餐饮后勤</strong></td>
+            <td>在营事务琐碎且需即时响应，频繁打断运营节奏</td>
+            <td><span class="scope-badge scope-out">非工作重点</span></td>
+          </tr>
+          <tr>
+            <td><span class="stage-pill">阶段 4：营期履约</span></td>
+            <td><strong>25–26 纪实素材拍摄与归档</strong></td>
+            <td>素材通过微信传递，标注和整理困难，素材混乱</td>
+            <td><span class="scope-badge scope-out">非工作重点</span></td>
+          </tr>
+          <tr>
+            <td><span class="stage-pill">阶段 5：结业转化</span></td>
+            <td><strong>27 退房核查与离营交接</strong></td>
+            <td>退房释床与早退、延住产生的食宿差额需现场及企微多方反复核对，过程零散、易出现床位释放延迟或费用核算遗漏</td>
+            <td><span class="scope-badge scope-focus">本次工作重点</span></td>
+          </tr>
+          <tr>
+            <td><span class="stage-pill">阶段 5：结业转化</span></td>
+            <td><strong>28 结业归档与签约移交</strong></td>
+            <td>无</td>
+            <td><span class="scope-badge scope-out">非工作重点</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub-title">4.2 痛点主成因分析</h3>
+      <div class="cause-list">
+        <div class="cause-card">
+          <span class="cause-num">成因 01</span>
+          <div class="cause-title">跨场景人工流转、数据割裂</div>
+          <p>大量业务事务与客户资料分散在公域平台、企业微信、问卷星与本地 Excel 之间，全靠人工搬运与切屏同步，缺乏统一的数据底座与自动化流转工具。</p>
+        </div>
+        <div class="cause-card">
+          <span class="cause-num">成因 02</span>
+          <div class="cause-title">移动现场作业与 PC 本地表格错位</div>
+          <p>运营人员频繁离开办公室处理班务、接待及素材拍摄，无法在移动端即时查看或回写存放在 PC 本地的 Excel 表格，造成严重的信息滞后与返工。</p>
+        </div>
+        <div class="cause-card">
+          <span class="cause-num">成因 03</span>
+          <div class="cause-title">历史脏数据积压妨碍升级</div>
+          <p>过往长期缺乏规范的数据整理习惯，导致存量表格中沉淀了数千条重复、残缺、非结构化的脏数据，直接制约日常筛选效率并抬高数字化升级门槛。</p>
+        </div>
+      </div>
+
+      <h3 class="sub-title">4.3 改造边界收敛与方案衔接思路</h3>
+      <div class="bridge-box">
+        <p class="bridge-intro">
+          并非所有业务痛点都适合通过系统开发解决。在不增加人力与后期 IT 运维成本的前提下，为确保数字化投入直击瓶颈，我们在进入整体产品方案设计前，先依据“技术适配度与投入产出比”对上述痛点完成<strong>两类边界收敛</strong>：
+        </p>
+        <div class="bucket-grid">
+          <div class="bucket-card">
+            <div class="bucket-head">
+              <span class="bucket-title">一、非本次系统建设重点（外部轻量消化）</span>
+              <span class="scope-badge scope-out">不纳入开发</span>
+            </div>
+            <ul>
+              <li><strong>保留人工执行</strong>：受限于公域平台规则或强依赖现场/人际沟通的环节（如公域私信引流、档期口头沟通、在营班务与餐饮后勤），自动化收益低，仍由人工承接。</li>
+              <li><strong>作业习惯与规范改善</strong>：无需系统介入、仅靠建立统一命名与归档规范即可缓解的问题（如停止微信互传原片，改为统一目录整理）。</li>
+              <li><strong>商用现成 AI 工具赋能</strong>：内容创作类痛点（选题策划、视频剪辑包装）直接通过培训运营使用剪映 AI 等成熟商业工具提效，不重复造轮子。</li>
+            </ul>
+          </div>
+          <div class="bucket-card primary">
+            <div class="bucket-head">
+              <span class="bucket-title">二、本次数字化升级核心重点（接入整体方案设计）</span>
+              <span class="scope-badge scope-focus">工作重点</span>
+            </div>
+            <ul>
+              <li><strong>聚焦核心数据链路</strong>：集中攻克线索入池与去重（07–13）、存量筛选与跟进待办（15–17）、共用房态预排与动态调房（21–22）及退房释床交接（27）等高频、高出错率环节。</li>
+              <li><strong>承接下一阶段整体方案</strong>：后续产品整体方案将严格围绕这一收敛边界展开——通过<strong>将多源及历史数据统一迁移清洗至飞书多维表格底座</strong>，结合<strong>飞书自动化流程与 AI Agent</strong>，在移动/PC 双端重构一体化作业流。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ==================== 第二部分：一亩耘心九华基地整体方案设计 ==================== -->
+  <section id="ch-design" class="chapter-sheet">
+    <header class="report-header">
+      <h1>整体方案设计</h1>
+    </header>
+
+    <!-- 一、产品定位 -->
+    <section class="section">
+      <h2 class="section-title">一、产品定位</h2>
+      <div class="pos-grid">
+        <div class="pos-card">
+          <div class="pos-label">极简定义</div>
+          <p>基于飞书多维表格与飞书应用，面向一亩耘心九华基地新农人培训业务运营团队的轻量化工作台。</p>
+        </div>
+        <div class="pos-card">
+          <div class="pos-label">核心日常用户</div>
+          <ol>
+            <li>九华基地 2 名运营人员（日常执行与排房）</li>
+            <li>九华基地负责人韩齐（查看进度与拓展课程）</li>
+          </ol>
+        </div>
+        <div class="pos-card">
+          <div class="pos-label">产品边界要求</div>
+          <ol>
+            <li>基地缺乏 IT 技术人员，后期运维成本需降至最低（无自建业务后端与数据库）。</li>
+            <li>不改动当前组织架构，不新增运营人员。</li>
+            <li>保持结构灵活，支持后续在公益基础班之外增设稻螺共生等细分课程。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 二、业务数据梳理与实体关系模型（ER 图，前置） -->
+    <section class="section">
+      <h2 class="section-title">二、业务数据梳理与实体关系模型（ER 图）</h2>
+
+      <h3 class="sub-title" style="margin-top:0;">2.1 核心业务数据表（6 张底表）</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 17%;">数据实体（表）</th>
+            <th style="width: 13%;">数据类型</th>
+            <th style="width: 15%;">对应业务阶段</th>
+            <th style="width: 34%;">核心字段内容</th>
+            <th style="width: 21%;">建模定位</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>原始留资记录</strong><br><span style="color:#64748b;font-size:11.5px;">RawSubmission</span></td>
+            <td><span class="type-badge type-raw">原始底账数据</span></td>
+            <td>阶段 2（10–12）</td>
+            <td>记录ID、关联学员、来源类型（飞书表单/未留资登记/历史导入）、提交时间、原始姓名/手机/微信/身份证、农作经验与诉求原文、合并状态</td>
+            <td>只增不改，与学员主档分离；留存原始提交记录以便去重溯源与人工核对。</td>
+          </tr>
+          <tr>
+            <td><strong>学员主档</strong><br><span style="color:#64748b;font-size:11.5px;">Student</span></td>
+            <td><span class="type-badge type-master">基础主数据</span></td>
+            <td>阶段 2（11–13）<br>历史数据导入</td>
+            <td>学员ID、姓名、性别、地区、标准化手机号、微信号、身份证号、职业、是否有农场、农作年限、农场规模与作物、AI提炼背景摘要、当前运营备注、留资状态、<strong>当前房间（反向关联）</strong>、是否老学员</td>
+            <td>一人一行，保存当前唯一主值；单人同时至多关联 1 个当前房间，换房与退房不删档案。</td>
+          </tr>
+          <tr>
+            <td><strong>课程</strong><br><span style="color:#64748b;font-size:11.5px;">Course</span></td>
+            <td><span class="type-badge type-master">基础主数据</span></td>
+            <td>阶段 3（14）<br>课程矩阵拓展</td>
+            <td>课程ID、课程名称（如公益基础班 / 稻螺共生班）、课程简介与收费机制、目标学员推荐规则（供 AI 读取）、启用状态</td>
+            <td>低频变更；课程与期次解耦，支持后续横向增设多门细分课程。</td>
+          </tr>
+          <tr>
+            <td><strong>课程期次</strong><br><span style="color:#64748b;font-size:11.5px;">CourseSession</span></td>
+            <td><span class="type-badge type-master">基础主数据</span></td>
+            <td>阶段 3（14）</td>
+            <td>期次ID、所属课程、期次名称（如公益基础班·第19期）、开营日期、结营日期、计划招收名额、期次状态（招生中/在营/已结营）、本期招生微调说明</td>
+            <td>按开班节奏新增；承载各期开结营时间与招生名额约束。</td>
+          </tr>
+          <tr>
+            <td><strong>房间主档</strong><br><span style="color:#64748b;font-size:11.5px;">Room</span></td>
+            <td><span class="type-badge type-master">基础主数据</span></td>
+            <td>阶段 4（21–22）<br>阶段 5（27）</td>
+            <td>房间ID、房间号、建筑编号、楼层、房型、固定床位数、床型配置、入住性别限制、卫浴/空调、加床上限、房间状态、绿手指共用、<strong>当前学员（双向关联多选）</strong>、<strong>散客占床数</strong>、房间备注、<strong>散客预订</strong>、可用床位、剩余床位、房态提示</td>
+            <td>实体房态底盘；直接关联当前在住学员并记录散客占床与预订，无需为散客单独建档。</td>
+          </tr>
+          <tr>
+            <td><strong>招生跟进与参训记录</strong><br><span style="color:#64748b;font-size:11.5px;">Enrollment</span></td>
+            <td><span class="type-badge type-tx">核心业务单据</span></td>
+            <td>阶段 3（15–20）<br>阶段 4–5（21–28）</td>
+            <td>报名记录ID、关联学员、关联期次、进入近期运营池、AI推荐等级与理由、人工确认结论、跟进/参训状态、计划/实际到离营日期、收款状态、<strong>住宿安排</strong>、<strong>预排房间（单向关联）</strong>、<strong>床位编号</strong>、分房进度、排房核对、当前房间（公式）、日食宿单价、食宿差额、是否签约、移交业务部门、防漏预警</td>
+            <td>拆解学员与期次多对多关系；同时承载本次报名的预排、床号、入住退房日期及食宿差额。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub-title">2.2 实体关系模型（ER 图）</h3>
+      <div class="er-wrap" id="erWrap">
+        <svg class="er-svg" viewBox="0 0 1240 780" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="cardShadow6" x="-4%" y="-4%" width="108%" height="112%">
+              <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06" />
+            </filter>
+          </defs>
+
+          <!-- 实体 1：原始留资记录 -->
+          <g filter="url(#cardShadow6)">
+            <rect x="30" y="28" width="330" height="224" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.5" />
+            <path d="M 30 35 Q 30 28 37 28 L 353 28 Q 360 28 360 35 L 360 64 L 30 64 Z" fill="#fef3e2" />
+            <line x1="30" y1="64" x2="360" y2="64" stroke="#f4d3a1" stroke-width="1.2" />
+            <text x="44" y="51" font-size="13.5" font-weight="700" fill="#92400e">原始留资记录（RawSubmission）</text>
+            <text x="346" y="50" text-anchor="end" font-size="10.5" font-weight="600" fill="#b45309">原始底账</text>
+            <text x="44" y="86" font-size="12" fill="#0f172a"><tspan font-weight="700" fill="#b45309">PK</tspan>  记录ID (RAW-)</text>
+            <text x="44" y="106" font-size="12" fill="#0f172a"><tspan font-weight="700" fill="#1e4b85">FK</tspan>  关联学员 (→ 学员主档)</text>
+            <line x1="42" y1="117" x2="348" y2="117" stroke="#e2e8f0" stroke-width="1" />
+            <text x="44" y="136" font-size="11.5" fill="#475569">• 来源类型（飞书表单 / 未留资登记 / 历史导入）</text>
+            <text x="44" y="156" font-size="11.5" fill="#475569">• 提交时间 / 原始姓名 / 手机 / 微信 / 身份证号</text>
+            <text x="44" y="176" font-size="11.5" fill="#475569">• 农作经验与诉求原文（只读留底）</text>
+            <text x="44" y="196" font-size="11.5" fill="#475569">• 合并状态（自动合并 / 待人工核对 / 独立建档）</text>
+            <text x="44" y="232" font-size="10.5" fill="#94a3b8">注：只增不改，不挂入应用模式日常菜单</text>
+          </g>
+
+          <!-- 实体 2：学员主档 -->
+          <g filter="url(#cardShadow6)">
+            <rect x="455" y="24" width="330" height="256" rx="7" fill="#ffffff" stroke="#1f4d3a" stroke-width="1.8" />
+            <path d="M 455 31 Q 455 24 462 24 L 778 24 Q 785 24 785 31 L 785 60 L 455 60 Z" fill="#1f4d3a" />
+            <text x="469" y="47" font-size="13.5" font-weight="700" fill="#ffffff">学员主档（Student）</text>
+            <text x="771" y="46" text-anchor="end" font-size="10.5" font-weight="600" fill="#bbf7d0">核心主数据</text>
+            <text x="469" y="82" font-size="12" fill="#0f172a"><tspan font-weight="700" fill="#1f4d3a">PK</tspan>  学员ID (STU-)</text>
+            <text x="469" y="102" font-size="12" fill="#0f172a"><tspan font-weight="700" fill="#1e4b85">FK</tspan>  当前房间 (反向 ← 房间主档.当前学员)</text>
+            <line x1="467" y1="113" x2="773" y2="113" stroke="#e2e8f0" stroke-width="1" />
+            <text x="469" y="132" font-size="11.5" fill="#334155">• 姓名 / 性别 / 地区 / 标准化手机号 / 微信号 / 身份证</text>
+            <text x="469" y="152" font-size="11.5" fill="#334155">• 职业 / 是否有农场 / 农作年限 / 农场规模与作物</text>
+            <text x="469" y="172" font-size="11.5" fill="#334155">• AI 提炼背景摘要 / 当前运营备注</text>
+            <text x="469" y="192" font-size="11.5" fill="#334155">• 留资状态（已留资 / 未留资）</text>
+            <text x="469" y="212" font-size="11.5" fill="#334155">• 是否老学员（公式 FM-01）</text>
+            <text x="469" y="256" font-size="10.5" fill="#64748b">注：一人一行；同时至多关联 1 个当前房间</text>
+          </g>
+
+          <!-- 实体 3：课程 -->
+          <g filter="url(#cardShadow6)">
+            <rect x="880" y="28" width="330" height="202" rx="7" fill="#ffffff" stroke="#2f6f55" stroke-width="1.5" />
+            <path d="M 880 35 Q 880 28 887 28 L 1203 28 Q 1210 28 1210 35 L 1210 64 L 880 64 Z" fill="#e6f4ec" />
+            <line x1="880" y1="64" x2="1210" y2="64" stroke="#b5dfc7" stroke-width="1.2" />
+            <text x="894" y="51" font-size="13.5" font-weight="700" fill="#143d2c">课程（Course）</text>
+            <text x="1196" y="50" text-anchor="end" font-size="10.5" font-weight="600" fill="#165239">基础主数据</text>
+            <text x="894" y="86" font-size="12" fill="#0f172a"><tspan font-weight="700" fill="#1f4d3a">PK</tspan>  课程ID (CRS-)</text>
+            <line x1="892" y1="97" x2="1198" y2="97" stroke="#e2e8f0" stroke-width="1" />
+            <text x="894" y="116" font-size="11.5" fill="#334155">• 课程名称（如公益基础班 / 稻螺共生班）</text>
+            <text x="894" y="136" font-size="11.5" fill="#334155">• 课程简介与收费机制</text>
+            <text x="894" y="156" font-size="11.5" fill="#334155">• 目标学员推荐规则（供 AI-02 引用）</text>
+            <text x="894" y="176" font-size="11.5" fill="#334155">• 启用状态（启用 / 归档）</text>
+            <text x="894" y="210" font-size="10.5" fill="#64748b">注：支持后续横向增设细分进阶课程</text>
+          </g>
+
+          <!-- 实体 4：房间主档 -->
+          <g filter="url(#cardShadow6)">
+            <rect x="30" y="346" width="330" height="314" rx="7" fill="#ffffff" stroke="#2f6f55" stroke-width="1.6" />
+            <path d="M 30 353 Q 30 346 37 346 L 353 346 Q 360 346 360 353 L 360 382 L 30 382 Z" fill="#e6f4ec" />
+            <line x1="30" y1="382" x2="360" y2="382" stroke="#b5dfc7" stroke-width="1.2" />
+            <text x="44" y="369" font-size="13.5" font-weight="700" fill="#143d2c">房间主档（Room）</text>
+            <text x="346" y="368" text-anchor="end" font-size="10.5" font-weight="600" fill="#165239">基础主数据</text>
+            <text x="44" y="404" font-size="12" fill="#0f172a"><tspan font-weight="700" fill="#1f4d3a">PK</tspan>  房间ID (RM-)</text>
+            <text x="44" y="424" font-size="12" fill="#0f172a"><tspan font-weight="700" fill="#1e4b85">FK</tspan>  当前学员 (双向多选 → 学员主档)</text>
+            <line x1="42" y1="435" x2="348" y2="435" stroke="#e2e8f0" stroke-width="1" />
+            <text x="44" y="454" font-size="11.5" fill="#334155">• 房间号 / 建筑编号 / 楼层 / 房型 / 固定床位数</text>
+            <text x="44" y="474" font-size="11.5" fill="#334155">• 床型配置 / 入住性别限制 / 卫浴 / 空调 / 加床上限</text>
+            <text x="44" y="494" font-size="11.5" fill="#334155">• 房间状态（可用 / 维修停用）/ 绿手指共用</text>
+            <text x="44" y="514" font-size="11.5" fill="#334155">• 散客占床数（数字，按现场实际占床录入）</text>
+            <text x="44" y="534" font-size="11.5" fill="#334155">• 房间备注（当班备注与在住散客分组记录）</text>
+            <text x="44" y="554" font-size="11.5" fill="#334155">• 散客预订（按行格式化记录起止日、来源与床数）</text>
+            <text x="44" y="574" font-size="11.5" fill="#334155">• 可用床位 / 剩余床位 / 房态提示（FM-03~05）</text>
+            <text x="44" y="638" font-size="10.5" fill="#64748b">注：排期图按房号+两位床序号生成实体床位行</text>
+          </g>
+
+          <!-- 实体 5：招生跟进与参训记录 -->
+          <g filter="url(#cardShadow6)">
+            <rect x="455" y="346" width="330" height="314" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" />
+            <path d="M 455 353 Q 455 346 462 346 L 778 346 Q 785 346 785 353 L 785 382 L 455 382 Z" fill="#e8f1fb" />
+            <line x1="455" y1="382" x2="785" y2="382" stroke="#bfd7f4" stroke-width="1.2" />
+            <text x="469" y="369" font-size="13.5" font-weight="700" fill="#1e3a8a">招生跟进与参训记录（Enrollment）</text>
+            <text x="771" y="368" text-anchor="end" font-size="10.5" font-weight="600" fill="#1d4ed8">核心业务单据</text>
+            <text x="469" y="404" font-size="12" fill="#0f172a"><tspan font-weight="700" fill="#1e4b85">PK</tspan>  报名记录ID (ENR-)</text>
+            <text x="469" y="424" font-size="11.5" fill="#0f172a"><tspan font-weight="700" fill="#1e4b85">FK</tspan> 关联学员 | <tspan font-weight="700" fill="#1e4b85">FK</tspan> 关联期次 | <tspan font-weight="700" fill="#1e4b85">FK</tspan> 预排房间(0..1)</text>
+            <line x1="467" y1="435" x2="773" y2="435" stroke="#e2e8f0" stroke-width="1" />
+            <text x="469" y="454" font-size="11.5" fill="#334155">• 进入近期运营池 / AI 推荐等级与理由 / 人工确认</text>
+            <text x="469" y="474" font-size="11.5" fill="#334155">• 跟进/参训状态（9 态）/ 犹豫改期回流 / 最后跟进</text>
+            <text x="469" y="494" font-size="11.5" fill="#334155">• 计划与实际到离营日期 / 食宿费收款状态</text>
+            <text x="469" y="514" font-size="11.5" fill="#334155">• 住宿安排（待定/未到营/本次住宿/自理/已退房）</text>
+            <text x="469" y="534" font-size="11.5" fill="#334155">• 床位编号（如 1号楼-201-01）/ 当前房间（公式）</text>
+            <text x="469" y="554" font-size="11.5" fill="#334155">• 分房进度 / 排房核对 / 防漏预警（公式）</text>
+            <text x="469" y="574" font-size="11.5" fill="#334155">• 日食宿单价 / 食宿差额（FM-06~07）</text>
+            <text x="469" y="594" font-size="11.5" fill="#334155">• 是否签约 / 移交业务部门（农资 / 孵化 / 供应链）</text>
+            <text x="469" y="638" font-size="10.5" fill="#64748b">注：拆解学员×期次 M:N，同时承载预排、床号与差额</text>
+          </g>
+
+          <!-- 实体 6：课程期次 -->
+          <g filter="url(#cardShadow6)">
+            <rect x="880" y="346" width="330" height="214" rx="7" fill="#ffffff" stroke="#2f6f55" stroke-width="1.5" />
+            <path d="M 880 353 Q 880 346 887 346 L 1203 346 Q 1210 346 1210 353 L 1210 382 L 880 382 Z" fill="#e6f4ec" />
+            <line x1="880" y1="382" x2="1210" y2="382" stroke="#b5dfc7" stroke-width="1.2" />
+            <text x="894" y="369" font-size="13.5" font-weight="700" fill="#143d2c">课程期次（CourseSession）</text>
+            <text x="1196" y="368" text-anchor="end" font-size="10.5" font-weight="600" fill="#165239">基础主数据</text>
+            <text x="894" y="404" font-size="12" fill="#0f172a"><tspan font-weight="700" fill="#1f4d3a">PK</tspan>  期次ID (SES-)</text>
+            <text x="894" y="424" font-size="12" fill="#0f172a"><tspan font-weight="700" fill="#1e4b85">FK</tspan>  所属课程 (→ 课程)</text>
+            <line x1="892" y1="435" x2="1198" y2="435" stroke="#e2e8f0" stroke-width="1" />
+            <text x="894" y="454" font-size="11.5" fill="#334155">• 期次名称（如公益基础班·第19期）</text>
+            <text x="894" y="474" font-size="11.5" fill="#334155">• 开营日期 / 结营日期</text>
+            <text x="894" y="494" font-size="11.5" fill="#334155">• 计划招收名额</text>
+            <text x="894" y="514" font-size="11.5" fill="#334155">• 期次状态（招生中 / 在营 / 已结营）</text>
+            <text x="894" y="534" font-size="11.5" fill="#334155">• 本期招生微调说明</text>
+          </g>
+
+          <!-- 6 条 Crow's Foot 关系连线 -->
+          <g stroke="#475569" stroke-width="1.6" fill="none">
+            <line x1="360" y1="140" x2="455" y2="140" />
+            <line x1="445" y1="132" x2="445" y2="148" />
+            <line x1="373" y1="140" x2="360" y2="132" />
+            <line x1="373" y1="140" x2="360" y2="148" />
+            <line x1="375" y1="132" x2="375" y2="148" />
+          </g>
+          <rect x="378" y="115" width="58" height="19" rx="4" fill="#ffffff" stroke="#e2e8f0" />
+          <text x="407" y="128" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">来源沉淀</text>
+          <text x="440" y="158" text-anchor="end" font-size="10.5" font-weight="700" fill="#1f4d3a">1</text>
+          <text x="374" y="158" text-anchor="start" font-size="10.5" font-weight="700" fill="#b45309">N</text>
+
+          <g stroke="#475569" stroke-width="1.6" fill="none">
+            <line x1="620" y1="280" x2="620" y2="346" />
+            <line x1="612" y1="290" x2="628" y2="290" />
+            <line x1="620" y1="333" x2="612" y2="346" />
+            <line x1="620" y1="333" x2="628" y2="346" />
+            <circle cx="620" cy="328" r="4" fill="#ffffff" stroke="#475569" stroke-width="1.5" />
+          </g>
+          <rect x="632" y="302" width="76" height="20" rx="4" fill="#ffffff" stroke="#e2e8f0" />
+          <text x="670" y="316" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">报名 / 跟进</text>
+          <text x="605" y="297" text-anchor="end" font-size="10.5" font-weight="700" fill="#1f4d3a">1</text>
+          <text x="605" y="339" text-anchor="end" font-size="10.5" font-weight="700" fill="#1d4ed8">0..N</text>
+
+          <g stroke="#475569" stroke-width="1.6" fill="none">
+            <line x1="1045" y1="230" x2="1045" y2="346" />
+            <line x1="1037" y1="240" x2="1053" y2="240" />
+            <line x1="1045" y1="333" x2="1037" y2="346" />
+            <line x1="1045" y1="333" x2="1053" y2="346" />
+            <line x1="1037" y1="331" x2="1053" y2="331" />
+          </g>
+          <rect x="1058" y="278" width="46" height="20" rx="4" fill="#ffffff" stroke="#e2e8f0" />
+          <text x="1081" y="292" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">开设</text>
+          <text x="1030" y="246" text-anchor="end" font-size="10.5" font-weight="700" fill="#1f4d3a">1</text>
+          <text x="1030" y="338" text-anchor="end" font-size="10.5" font-weight="700" fill="#1f4d3a">N</text>
+
+          <g stroke="#475569" stroke-width="1.6" fill="none">
+            <line x1="785" y1="452" x2="880" y2="452" />
+            <line x1="870" y1="444" x2="870" y2="460" />
+            <line x1="798" y1="452" x2="785" y2="444" />
+            <line x1="798" y1="452" x2="785" y2="460" />
+            <line x1="800" y1="444" x2="800" y2="460" />
+          </g>
+          <rect x="802" y="427" width="60" height="19" rx="4" fill="#ffffff" stroke="#e2e8f0" />
+          <text x="832" y="440" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">招收排期</text>
+          <text x="866" y="471" text-anchor="end" font-size="10.5" font-weight="700" fill="#1f4d3a">1</text>
+          <text x="798" y="471" text-anchor="start" font-size="10.5" font-weight="700" fill="#1d4ed8">N</text>
+
+          <g stroke="#1f4d3a" stroke-width="1.6" fill="none">
+            <path d="M 195 346 L 195 304 L 408 304 L 408 232 L 455 232" />
+            <line x1="187" y1="336" x2="203" y2="336" />
+            <circle cx="195" cy="329" r="4" fill="#ffffff" stroke="#1f4d3a" stroke-width="1.5" />
+            <line x1="442" y1="232" x2="455" y2="224" />
+            <line x1="442" y1="232" x2="455" y2="240" />
+            <circle cx="437" cy="232" r="4" fill="#ffffff" stroke="#1f4d3a" stroke-width="1.5" />
+          </g>
+          <rect x="260" y="293" width="96" height="20" rx="4" fill="#e6f4ec" stroke="#b5dfc7" />
+          <text x="308" y="307" text-anchor="middle" font-size="10.5" font-weight="700" fill="#143d2c">现场在住（双向）</text>
+          <text x="180" y="338" text-anchor="end" font-size="10" font-weight="700" fill="#1f4d3a">0..1</text>
+          <text x="444" y="218" text-anchor="end" font-size="10" font-weight="700" fill="#1f4d3a">0..N</text>
+
+          <g stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 3" fill="none">
+            <line x1="360" y1="504" x2="455" y2="504" />
+          </g>
+          <g stroke="#2563eb" stroke-width="1.6" fill="none">
+            <line x1="370" y1="496" x2="370" y2="512" />
+            <circle cx="377" cy="504" r="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" />
+            <line x1="442" y1="504" x2="455" y2="496" />
+            <line x1="442" y1="504" x2="455" y2="512" />
+            <circle cx="437" cy="504" r="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" />
+          </g>
+          <rect x="376" y="478" width="64" height="19" rx="4" fill="#e8f1fb" stroke="#bfd7f4" />
+          <text x="408" y="491" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">预排房间</text>
+          <text x="368" y="523" text-anchor="start" font-size="10" font-weight="700" fill="#2563eb">0..1</text>
+          <text x="446" y="523" text-anchor="end" font-size="10" font-weight="700" fill="#2563eb">0..N</text>
+
+          <!-- 图例与建模说明 -->
+          <g>
+            <rect x="30" y="688" width="1180" height="74" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+            <text x="50" y="714" font-size="12.8" font-weight="700" fill="#0f172a">图例与建模说明（6 张实体表对应飞书多维表格 6 张底表）</text>
+            <line x1="50" y1="724" x2="1190" y2="724" stroke="#e2e8f0" stroke-width="1" />
+            <rect x="50" y="736" width="13" height="13" rx="3" fill="#e6f4ec" stroke="#1f4d3a" stroke-width="1.3" />
+            <text x="69" y="747" font-size="11.2" fill="#334155">基础主数据（人 / 课 / 期 / 房）</text>
+            <rect x="265" y="736" width="13" height="13" rx="3" fill="#fef3e2" stroke="#d97706" stroke-width="1.3" />
+            <text x="284" y="747" font-size="11.2" fill="#334155">原始底账（只读留底）</text>
+            <rect x="445" y="736" width="13" height="13" rx="3" fill="#e8f1fb" stroke="#2563eb" stroke-width="1.3" />
+            <text x="464" y="747" font-size="11.2" fill="#334155">核心业务单据</text>
+            <line x1="575" y1="743" x2="603" y2="743" stroke="#1f4d3a" stroke-width="1.6" />
+            <text x="610" y="747" font-size="11.2" fill="#334155">双向关联（现场在住）</text>
+            <line x1="755" y1="743" x2="783" y2="743" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 3" />
+            <text x="790" y="747" font-size="11.2" fill="#334155">单向关联（未到营预排）</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 三、系统架构图 -->
+    <section class="section">
+      <h2 class="section-title">三、系统架构图</h2>
+      <div class="diagram-frame">
+        <svg class="diagram-svg" viewBox="0 0 1240 675" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="solShadow" x="-4%" y="-4%" width="108%" height="114%">
+              <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06" />
+            </filter>
+            <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f4d3a" />
+            </marker>
+            <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+            </marker>
+          </defs>
+
+          <!-- 入口层 -->
+          <rect x="20" y="18" width="1200" height="110" rx="10" fill="#fffbeb" stroke="#f4d3a1" stroke-width="1.3" />
+          <rect x="34" y="30" width="124" height="24" rx="5" fill="#d97706" />
+          <text x="96" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">数据采集入口</text>
+          <text x="172" y="46" font-size="11.5" fill="#92400e">企业微信不对接开发接口，通过原生欢迎语与快捷话术发送飞书报名收集表链接</text>
+
+          <g filter="url(#solShadow)">
+            <rect x="36" y="64" width="360" height="50" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.2" />
+            <text x="52" y="84" font-size="12.8" font-weight="700" fill="#0f172a">企业微信欢迎语与快捷话术</text>
+            <text x="52" y="103" font-size="11" fill="#64748b">新好友自动推送飞书报名收集表链接；未填表好友由运营手动建档</text>
+          </g>
+          <g filter="url(#solShadow)">
+            <rect x="424" y="64" width="376" height="50" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.2" />
+            <text x="440" y="84" font-size="12.8" font-weight="700" fill="#0f172a">飞书报名收集表</text>
+            <text x="440" y="103" font-size="11" fill="#64748b">校验 11 位手机号与必填项，提交后写入「原始留资记录」</text>
+          </g>
+          <g filter="url(#solShadow)">
+            <rect x="828" y="64" width="374" height="50" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.2" />
+            <text x="844" y="84" font-size="12.8" font-weight="700" fill="#0f172a">历史花名册导入与散客登记</text>
+            <text x="844" y="103" font-size="11" fill="#64748b">离线清洗 1–18 期历史数据导入；散客预订与入住在房间主档维护</text>
+          </g>
+
+          <line x1="216" y1="128" x2="216" y2="160" stroke="#1f4d3a" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowGreen)" />
+          <line x1="612" y1="128" x2="612" y2="160" stroke="#1f4d3a" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+          <line x1="1015" y1="128" x2="1015" y2="160" stroke="#1f4d3a" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowGreen)" />
+
+          <!-- 数据层：6 张表 -->
+          <rect x="20" y="164" width="1200" height="148" rx="10" fill="#f3faf6" stroke="#b5dfc7" stroke-width="1.4" />
+          <rect x="34" y="176" width="194" height="24" rx="5" fill="#1f4d3a" />
+          <text x="131" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">数据层：飞书多维表格（6 张表）</text>
+          <text x="242" y="192" font-size="11.5" fill="#165239">原始留资、基础主数据与参训单据分层存储，通过双向关联与查找引用维护一致性</text>
+
+          <g filter="url(#solShadow)">
+            <rect x="36" y="210" width="214" height="88" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.3" />
+            <rect x="36" y="210" width="214" height="25" rx="7" fill="#fef3e2" />
+            <text x="143" y="227" text-anchor="middle" font-size="11.2" font-weight="700" fill="#92400e">原始底账（只读留底）</text>
+            <text x="143" y="257" text-anchor="middle" font-size="12.8" font-weight="700" fill="#0f172a">① 原始留资记录</text>
+            <text x="143" y="278" text-anchor="middle" font-size="10.8" fill="#64748b">留存答卷原文与合并状态</text>
+          </g>
+
+          <g filter="url(#solShadow)">
+            <rect x="268" y="210" width="602" height="88" rx="8" fill="#ffffff" stroke="#1f4d3a" stroke-width="1.3" />
+            <rect x="268" y="210" width="602" height="25" rx="7" fill="#e6f4ec" />
+            <text x="569" y="227" text-anchor="middle" font-size="11.2" font-weight="700" fill="#165239">基础主数据（人 · 课 · 期 · 房）</text>
+            <rect x="280" y="244" width="138" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="349" y="263" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0f172a">② 学员主档</text>
+            <text x="349" y="279" text-anchor="middle" font-size="10" fill="#64748b">一人一行 · 当前房间</text>
+            <rect x="426" y="244" width="138" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="495" y="263" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0f172a">③ 课程</text>
+            <text x="495" y="279" text-anchor="middle" font-size="10" fill="#64748b">课程矩阵与推荐规则</text>
+            <rect x="572" y="244" width="138" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="641" y="263" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0f172a">④ 课程期次</text>
+            <text x="641" y="279" text-anchor="middle" font-size="10" fill="#64748b">开结营日期与名额</text>
+            <rect x="718" y="244" width="140" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="788" y="263" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0f172a">⑤ 房间主档</text>
+            <text x="788" y="279" text-anchor="middle" font-size="10" fill="#64748b">当前学员 · 散客占床/预订</text>
+          </g>
+
+          <g filter="url(#solShadow)">
+            <rect x="888" y="210" width="314" height="88" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.3" />
+            <rect x="888" y="210" width="314" height="25" rx="7" fill="#e8f1fb" />
+            <text x="1045" y="227" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1e4b85">核心业务单据</text>
+            <text x="1045" y="257" text-anchor="middle" font-size="12.8" font-weight="700" fill="#1e3a8a">⑥ 招生跟进与参训记录</text>
+            <text x="1045" y="278" text-anchor="middle" font-size="10.5" fill="#64748b">报名跟进 · 预排与床号 · 到离营与食宿差额 · 签约移交</text>
+          </g>
+
+          <line x1="175" y1="312" x2="175" y2="344" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrowBlue)" />
+          <line x1="465" y1="312" x2="465" y2="344" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrowBlue)" />
+          <line x1="755" y1="312" x2="755" y2="344" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrowBlue)" />
+          <line x1="1045" y1="312" x2="1045" y2="344" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrowBlue)" />
+
+          <!-- 逻辑与扩展层 -->
+          <rect x="20" y="348" width="1200" height="148" rx="10" fill="#eff6ff" stroke="#bfd7f4" stroke-width="1.4" />
+          <rect x="34" y="360" width="180" height="24" rx="5" fill="#1d4ed8" />
+          <text x="124" y="376" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">业务规则与扩展组件层</text>
+          <text x="228" y="376" font-size="11.5" fill="#1e3a8a">查询与权限采用飞书原生能力，床位时间轴调度通过嵌入式静态 JS SDK 插件补充</text>
+
+          <g filter="url(#solShadow)">
+            <rect x="36" y="394" width="278" height="88" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+            <text x="52" y="416" font-size="12.8" font-weight="700" fill="#0f172a">原生视图与高级权限</text>
+            <text x="52" y="436" font-size="11" fill="#475569">• 表格筛选、二级分组与排序</text>
+            <text x="52" y="454" font-size="11" fill="#475569">• 原始留资只读防误改</text>
+            <text x="52" y="472" font-size="11" fill="#475569">• 宿管行列隔离（未生效前运营代填）</text>
+          </g>
+          <g filter="url(#solShadow)">
+            <rect x="332" y="394" width="278" height="88" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+            <text x="348" y="416" font-size="12.8" font-weight="700" fill="#0f172a">公式与自动化流程</text>
+            <text x="348" y="436" font-size="11" fill="#475569">• 手机号判重归并、防漏预警与余床</text>
+            <text x="348" y="454" font-size="11" fill="#475569">• 预排转入住、退房释房与差额核算</text>
+            <text x="348" y="472" font-size="11" fill="#475569">• 取消/未到场释床与结营跨部门移交</text>
+          </g>
+          <g filter="url(#solShadow)">
+            <rect x="628" y="394" width="278" height="88" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.3" />
+            <text x="644" y="416" font-size="12.8" font-weight="700" fill="#1e3a8a">床位资源排期图（JS SDK 插件）</text>
+            <text x="644" y="436" font-size="11" fill="#475569">• 嵌入式静态前端，直接读写多维表格</text>
+            <text x="644" y="454" font-size="11" fill="#475569">• 15 天时间轴、按床逐行展示与拖拽</text>
+            <text x="644" y="472" font-size="11" fill="#475569">• 提交前重读校验，阻断重叠与冲突</text>
+          </g>
+          <g filter="url(#solShadow)">
+            <rect x="924" y="394" width="278" height="88" rx="8" fill="#ffffff" stroke="#a78bfa" stroke-width="1.2" />
+            <text x="940" y="416" font-size="12.8" font-weight="700" fill="#4c1d95">AI 字段捷径与飞书 Aily</text>
+            <text x="940" y="436" font-size="11" fill="#475569">• 入池后按需生成背景摘要与推荐</text>
+            <text x="940" y="454" font-size="11" fill="#475569">• Aily 只读授权 6 表，辅助查询与话术</text>
+            <text x="940" y="472" font-size="11" fill="#475569">• 模拟环境暂关闭外部 AI 调用</text>
+          </g>
+
+          <line x1="220" y1="496" x2="220" y2="528" stroke="#1f4d3a" stroke-width="1.6" marker-end="url(#arrowGreen)" />
+          <line x1="620" y1="496" x2="620" y2="528" stroke="#1f4d3a" stroke-width="1.6" marker-end="url(#arrowGreen)" />
+          <line x1="1020" y1="496" x2="1020" y2="528" stroke="#1f4d3a" stroke-width="1.6" marker-end="url(#arrowGreen)" />
+
+          <!-- 应用层：3 个工作区 -->
+          <rect x="20" y="532" width="1200" height="94" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+          <rect x="34" y="542" width="176" height="22" rx="5" fill="#334155" />
+          <text x="122" y="557" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">应用模式前端（3 个工作区）</text>
+
+          <g filter="url(#solShadow)">
+            <rect x="36" y="570" width="376" height="46" rx="7" fill="#ffffff" stroke="#1f4d3a" stroke-width="1.3" />
+            <text x="52" y="590" font-size="12.5" font-weight="700" fill="#143d2c">工作区一：学员管理</text>
+            <text x="52" y="608" font-size="11" fill="#475569">今日待办 · 本期招生（多课二级分组）· 学员全库</text>
+          </g>
+          <g filter="url(#solShadow)">
+            <rect x="432" y="570" width="376" height="46" rx="7" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.3" />
+            <text x="448" y="590" font-size="12.5" font-weight="700" fill="#1e3a8a">工作区二：住宿管理</text>
+            <text x="448" y="608" font-size="11" fill="#475569">床位资源排期图 · 房间安排 · 只看有空床 · 本期分房与退房</text>
+          </g>
+          <g filter="url(#solShadow)">
+            <rect x="828" y="570" width="374" height="46" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.3" />
+            <text x="844" y="590" font-size="12.5" font-weight="700" fill="#334155">工作区三：课程管理</text>
+            <text x="844" y="608" font-size="11" fill="#475569">课程矩阵与 AI 推荐规则 · 开班排期与名额</text>
+          </g>
+
+          <!-- 底部部署说明 -->
+          <rect x="20" y="636" width="1200" height="32" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" />
+          <text x="38" y="656" font-size="11.5" font-weight="700" fill="#334155">部署与运维说明：</text>
+          <text x="142" y="656" font-size="11.5" fill="#475569">排期插件为纯静态前端文件，无自建业务 API、数据库或应用服务器；所有业务数据保存在飞书多维表格中。</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 四、实施阶段（P0–P3） -->
+    <section class="section">
+      <h2 class="section-title">四、实施阶段（P0–P3）</h2>
+      <div class="roadmap-grid">
+        <div class="road-card">
+          <span class="road-badge road-p0">P0 · 上线前准备</span>
+          <h3 class="road-title">清洗数据与核对底账</h3>
+          <ul class="road-list">
+            <li>清洗第 1–18 期花名册与历史问卷</li>
+            <li>核对实体房号、床位数与散客占用</li>
+            <li>确认日食宿单价与三部门接收人</li>
+            <li>准备企微欢迎语与宿管账号清单</li>
+          </ul>
+        </div>
+        <div class="road-card">
+          <span class="road-badge road-p1">P1 · 数据底层</span>
+          <h3 class="road-title">建立 6 张底表与关联</h3>
+          <ul class="road-list">
+            <li>按依赖顺序建 6 张飞书多维表格</li>
+            <li>配置双向关联与查找引用字段</li>
+            <li>导入学员、期次与房间基础数据</li>
+            <li>核对老学员与历史参训记录关联</li>
+          </ul>
+        </div>
+        <div class="road-card">
+          <span class="road-badge road-p2">P2 · 应用前端</span>
+          <h3 class="road-title">配置工作区、插件与权限</h3>
+          <ul class="road-list">
+            <li>配置报名收集表与 3 个工作区视图</li>
+            <li>嵌入床位资源排期图（飞书 JS SDK）</li>
+            <li>配置运营、韩齐及宿管权限策略</li>
+            <li>验证原始留资只读与宿管隔离边界</li>
+          </ul>
+        </div>
+        <div class="road-card">
+          <span class="road-badge road-p3">P3 · 规则与验收</span>
+          <h3 class="road-title">公式、工作流、AI 与测试</h3>
+          <ul class="road-list">
+            <li>配置 FM-01 至 FM-07 计算口径</li>
+            <li>配置 WF-01 至 WF-07 自动化流程</li>
+            <li>配置入池门控 AI 摘要与推荐规则</li>
+            <li>按 8 项验收测试用例完成联调</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ==================== 第三部分：一亩耘心九华基地产品需求说明 ==================== -->
+  <section id="ch-prd" class="chapter-sheet">
+    <header class="report-header">
+      <h1>产品需求说明</h1>
+    </header>
+
+    <!-- 一、飞书脱敏模拟原型入口 -->
+    <section class="section">
+      <h2 class="section-title">一、飞书模拟原型入口</h2>
+      <div class="proto-notice">
+        以下两个飞书链接为基于<strong>数据脱敏模拟</strong>后搭建的可交互原型，分别对应后端 6 张核心多维表格底表与前端「学员管理」「住宿管理」「课程管理」三个应用工作区（当前模拟环境已关闭公开报名表、群推送与外部 AI 调用）。
+      </div>
+
+      <div class="feishu-cards">
+        <a class="feishu-card" href="https://icnggk4i0gmy.feishu.cn/base/Lj6TbyP6laPHyosMohacovA6nYg?from=from_copylink" target="_blank" rel="noopener noreferrer">
+          <div class="fc-left">
+            <span class="fc-tag">飞书多维表格 · 6 张底表</span>
+            <span class="fc-title">九华基地新农人培训底表（脱敏模拟数据）</span>
+            <span class="fc-desc">查看课程、期次、房间主档、学员主档、原始留资与参训记录表结构及公式</span>
+          </div>
+          <span class="fc-arrow">打开底表 ↗</span>
+        </a>
+
+        <a class="feishu-card" href="https://icnggk4i0gmy.feishu.cn/app/PpKfbZzw8a4WzasBb4CcuNJynRg?from=from_copylink" target="_blank" rel="noopener noreferrer">
+          <div class="fc-left">
+            <span class="fc-tag app">飞书应用模式 · 3 个工作区</span>
+            <span class="fc-title">九华基地运营工作台原型（脱敏模拟应用）</span>
+            <span class="fc-desc">体验学员管理、住宿管理（含床位资源排期图插件）与课程管理工作区</span>
+          </div>
+          <span class="fc-arrow">打开应用 ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 二、产品需求规格表（内置可滚动视口） -->
+    <section class="section">
+      <h2 class="section-title">二、P0–P3 产品需求规格清单</h2>
+      <div class="prd-viewer" id="prdViewer">
+        <div class="prd-viewer-bar">
+          <div class="prd-bar-left">
+            <span class="prd-bar-title">需求规格阅读框（内部独立滚动）</span>
+            <button class="prd-jump" onclick="jumpPrd('prd-sec-1')">系统范围</button>
+            <button class="prd-jump" onclick="jumpPrd('prd-sec-2')">P0 准备</button>
+            <button class="prd-jump" onclick="jumpPrd('prd-sec-3')">P1 底表</button>
+            <button class="prd-jump" onclick="jumpPrd('prd-sec-4')">P2 页面与权限</button>
+            <button class="prd-jump" onclick="jumpPrd('prd-sec-5')">P3 公式/流程/验收</button>
+          </div>
+        </div>
+
+        <div class="prd-scroll-body" id="prdScrollBody">
+          <div class="prd-note">说明：当前模拟环境启用 6 张核心数据表；报名收集表暂不对外公开，群消息推送、成员邀请及 AI 调用暂关闭。<br>飞书应用入口：<a href="https://icnggk4i0gmy.feishu.cn/app/PpKfbZzw8a4WzasBb4CcuNJynRg?pageId=pgeVX1WOPWSR329F" target="_blank" rel="noopener noreferrer">学员管理</a> · <a href="https://icnggk4i0gmy.feishu.cn/app/PpKfbZzw8a4WzasBb4CcuNJynRg?pageId=pge6uBHCjbfzEdaP" target="_blank" rel="noopener noreferrer">住宿管理</a> · <a href="https://icnggk4i0gmy.feishu.cn/app/PpKfbZzw8a4WzasBb4CcuNJynRg?pageId=pgeCX39mPPtSFm3S" target="_blank" rel="noopener noreferrer">课程管理</a></div>
+<h3 id="prd-sec-1" class="prd-h2">一、系统范围与技术约定</h3>
+<ul class="prd-list"><li><strong>平台载体</strong>：飞书多维表格（数据表、收集表、应用模式、公式、查找引用、自动化流程、AI 字段捷径、高级权限）及飞书 Aily。</li><li><strong>插件与存储方式</strong>：「床位资源排期图」为嵌入式静态前端插件，嵌入飞书应用后通过飞书 JS SDK 直接读写多维表格。无自建业务 API、数据库或应用服务器，学员及住宿数据均存储于飞书。</li><li><strong>外部获客衔接</strong>：企业微信端使用原生欢迎语及快捷话术发送飞书报名收集表链接，不对接企微开发接口。</li><li><strong>结构规模</strong>：底层 6 张数据表；前端包含 1 个报名收集表与 3 个工作区（学员管理、住宿管理、课程管理）。</li></ul>
+<h3 id="prd-sec-2" class="prd-h2">二、P0：上线前基础准备</h3>
+<div class="prd-table-wrap"><table class="prd-table"><thead><tr><th>编号</th><th>事项</th><th>输入与执行要求</th><th>交付物 / 确认项</th></tr></thead><tbody><tr><td>P0-01</td><td>历史数据清洗</td><td>汇总历史问卷星导出表及第 1–18 期花名册。手机号去除空格、横杠及 <code>+86</code>，统一为 11 位数字；按身份证号或「标准化手机号 + 姓名」合并重复项；疑似重复记录单独导出由 2 名运营人工核定；第 1–18 期参训记录统一标记为「已结营」。</td><td>《学员主档导入表.xlsx》《历史参训导入表.xlsx》</td></tr><tr><td>P0-02</td><td>住宿底账核对</td><td>对照《一亩耘心住宿空间调查表》，按楼栋、房号、固定床位数和房间状态核对实体床位；确认各房性别限制、加床上限及绿手指共用范围；上线前逐人核对当前床号、有效预排与起止日期，逐组核对散客房号、日期及床数。</td><td>《房间主档导入表.xlsx》</td></tr><tr><td>P0-03</td><td>业务常量与口径确认</td><td>确认食宿日单价、各课程目标学员推荐规则文本，以及农资、孵化、供应链三部门的飞书接收人账号。</td><td>口径确认单</td></tr><tr><td>P0-04</td><td>入口文案与账号准备</td><td>准备企业微信欢迎语及快捷话术文案（预留收集表链接位）；确认绿手指宿管飞书账号清单。</td><td>话术文本、账号清单</td></tr></tbody></table></div>
+<h3 id="prd-sec-3" class="prd-h2">三、P1：数据表结构与关联定义（6 张底表）</h3>
+<p class="prd-p">建表及历史数据导入按 <strong>表 1 → 表 2 → 表 3 → 表 4 → 表 5 → 表 6</strong> 顺序执行。</p>
+<h4 class="prd-h3">3.1 课程（<code>Course</code>）</h4>
+<div class="prd-table-wrap"><table class="prd-table"><thead><tr><th>字段名</th><th>字段类型</th><th>规则与说明</th></tr></thead><tbody><tr><td>课程ID</td><td>自动编号</td><td>前缀 <code>CRS-</code></td></tr><tr><td>课程名称</td><td>文本（主字段）</td><td>如「公益基础班」「稻螺共生班」</td></tr><tr><td>课程简介与收费机制</td><td>多行文本</td><td>—</td></tr><tr><td>目标学员推荐规则</td><td>多行文本</td><td>供 <code>AI-02</code> 引用读取</td></tr><tr><td>启用状态</td><td>单选</td><td>启用、归档</td></tr></tbody></table></div>
+<h4 class="prd-h3">3.2 课程期次（<code>CourseSession</code>）</h4>
+<div class="prd-table-wrap"><table class="prd-table"><thead><tr><th>字段名</th><th>字段类型</th><th>规则与说明</th></tr></thead><tbody><tr><td>期次ID</td><td>自动编号</td><td>前缀 <code>SES-</code></td></tr><tr><td>所属课程</td><td>双向关联（单选）</td><td>关联「课程」，反向字段为「关联期次」</td></tr><tr><td>期次名称</td><td>文本（主字段）</td><td>如「公益基础班·第19期」「稻螺共生班·第1期」</td></tr><tr><td>开营日期</td><td>日期</td><td><code>YYYY-MM-DD</code></td></tr><tr><td>结营日期</td><td>日期</td><td><code>YYYY-MM-DD</code></td></tr><tr><td>计划招收名额</td><td>数字</td><td>正整数</td></tr><tr><td>期次状态</td><td>单选</td><td>招生中、在营、已结营</td></tr><tr><td>本期招生微调说明</td><td>多行文本</td><td>—</td></tr></tbody></table></div>
+<h4 class="prd-h3">3.3 房间主档（<code>Room</code>）</h4>
+<div class="prd-table-wrap"><table class="prd-table"><thead><tr><th>字段名</th><th>字段类型</th><th>规则与说明</th></tr></thead><tbody><tr><td>房间ID</td><td>自动编号</td><td>前缀 <code>RM-</code></td></tr><tr><td>房间号</td><td>文本（主字段）</td><td>如 <code>1号楼-201</code></td></tr><tr><td>建筑编号</td><td>单选</td><td>1号楼、2号楼等（按 P0-02）</td></tr><tr><td>楼层</td><td>数字</td><td>整数</td></tr><tr><td>房型</td><td>单选</td><td>双人标间、三人间、四人间等（按 P0-02）</td></tr><tr><td>固定床位数</td><td>数字</td><td>正整数；排期图按房号与两位床序号（从 01 起）生成床位行</td></tr><tr><td>床型配置</td><td>文本</td><td>如 <code>1.2m×2</code></td></tr><tr><td>入住性别限制</td><td>单选</td><td>限男、限女、不限</td></tr><tr><td>独立卫浴</td><td>单选</td><td>有、无</td></tr><tr><td>空调暖气</td><td>单选</td><td>有、无</td></tr><tr><td>可否加床</td><td>单选</td><td>可加床、不可加床</td></tr><tr><td>最多可加床数</td><td>数字</td><td>整数，不可加床填 <code>0</code></td></tr><tr><td>房间状态</td><td>单选</td><td>可用、维修停用</td></tr><tr><td>绿手指共用</td><td>复选框</td><td>标记共用范围，不作为权限控制依据</td></tr><tr><td>当前学员</td><td>双向关联（多选）</td><td>关联「学员主档」，按姓名搜索，重名以学员ID区分；每人计 1 床</td></tr><tr><td>散客占床数</td><td>数字</td><td>非负整数，默认 <code>0</code>；按现场实际占用床数填写，不建学员档</td></tr><tr><td>房间备注</td><td>多行文本</td><td>当班备注及在住散客信息；散客按组分行填写起止日期、来源、称呼和床数，不记录证件或电话</td></tr><tr><td>散客预订</td><td>多行文本</td><td>每组一行，格式 <code>YYYY-MM-DD 至 YYYY-MM-DD · 来源 称呼 · N床</code>；占用对应日期排期，未到店不计入散客占床数</td></tr><tr><td>可用床位</td><td>公式</td><td>见 FM-03，未落实加床不计入容量</td></tr><tr><td>剩余床位</td><td>公式</td><td>见 FM-04，保留负数以提示超员</td></tr><tr><td>房态提示</td><td>公式</td><td>见 FM-05，正常显示空房/可住/满房，异常输出具体原因</td></tr></tbody></table></div>
+<h4 class="prd-h3">3.4 学员主档（<code>Student</code>）</h4>
+<div class="prd-table-wrap"><table class="prd-table"><thead><tr><th>字段名</th><th>字段类型</th><th>规则与说明</th></tr></thead><tbody><tr><td>学员ID</td><td>自动编号</td><td>前缀 <code>STU-</code></td></tr><tr><td>姓名</td><td>文本（主字段）</td><td>—</td></tr><tr><td>性别</td><td>单选</td><td>男、女</td></tr><tr><td>地区</td><td>文本</td><td>省/市</td></tr><tr><td>标准化手机号</td><td>文本</td><td>11 位纯数字，作为去重匹配键</td></tr><tr><td>微信号</td><td>文本</td><td>—</td></tr><tr><td>身份证号</td><td>文本</td><td>18 位文本</td></tr><tr><td>职业</td><td>文本</td><td>—</td></tr><tr><td>是否有农场</td><td>单选</td><td>有、无、筹备中</td></tr><tr><td>农作年限</td><td>单选/数字</td><td>—</td></tr><tr><td>农场规模与作物</td><td>多行文本</td><td>—</td></tr><tr><td>AI提炼背景摘要</td><td>AI 字段捷径</td><td>见 AI-01</td></tr><tr><td>当前运营备注</td><td>多行文本</td><td>可覆盖编辑</td></tr><tr><td>留资状态</td><td>单选</td><td>已留资、未留资</td></tr><tr><td>关联留资记录</td><td>双向关联（反向）</td><td>来自「原始留资记录.关联学员」</td></tr><tr><td>关联报名记录</td><td>双向关联（反向）</td><td>来自「招生跟进与参训记录.关联学员」</td></tr><tr><td>当前房间</td><td>双向关联（反向）</td><td>来自「房间主档.当前学员」；每名学员同时至多关联 1 个房号，换房与退房不删除学员档</td></tr><tr><td>是否老学员</td><td>公式</td><td>见 FM-01</td></tr></tbody></table></div>
+<h4 class="prd-h3">3.5 原始留资记录（<code>RawSubmission</code>）</h4>
+<div class="prd-table-wrap"><table class="prd-table"><thead><tr><th>字段名</th><th>字段类型</th><th>规则与说明</th></tr></thead><tbody><tr><td>记录ID</td><td>自动编号</td><td>前缀 <code>RAW-</code></td></tr><tr><td>关联学员</td><td>双向关联（单选）</td><td>关联「学员主档」</td></tr><tr><td>来源类型</td><td>单选</td><td>飞书表单、未留资登记、历史导入</td></tr><tr><td>提交时间</td><td>创建时间</td><td><code>YYYY-MM-DD HH:mm</code></td></tr><tr><td>原始姓名</td><td>文本</td><td>—</td></tr><tr><td>原始手机号</td><td>文本</td><td>—</td></tr><tr><td>原始微信号</td><td>文本</td><td>—</td></tr><tr><td>原始身份证号</td><td>文本</td><td>—</td></tr><tr><td>农作经验与诉求原文</td><td>多行文本</td><td>—</td></tr><tr><td>合并状态</td><td>单选</td><td>自动合并、待人工核对、独立建档</td></tr></tbody></table></div>
+<h4 class="prd-h3">3.6 招生跟进与参训记录（<code>Enrollment</code>）</h4>
+<div class="prd-table-wrap"><table class="prd-table"><thead><tr><th>字段名</th><th>字段类型</th><th>规则与说明</th></tr></thead><tbody><tr><td>报名记录ID</td><td>自动编号</td><td>前缀 <code>ENR-</code></td></tr><tr><td>关联学员</td><td>双向关联（单选）</td><td>关联「学员主档」</td></tr><tr><td>关联期次</td><td>双向关联（单选）</td><td>关联「课程期次」</td></tr><tr><td>学员基础引用列（5 列）</td><td>查找引用（只读）</td><td>引用自「关联学员」：学员姓名、性别、标准化手机号、是否老学员、AI提炼背景摘要</td></tr><tr><td>课程期次引用列（3 列）</td><td>查找引用（只读）</td><td>经「关联期次」引用：所属课程、期次状态、目标学员推荐规则</td></tr><tr><td>进入近期运营池</td><td>复选框</td><td>默认未勾选；作为 AI-01 与 AI-02 的触发条件</td></tr><tr><td>AI推荐等级</td><td>AI 字段捷径</td><td>推荐、备选、不推荐、信息不足（见 AI-02）</td></tr><tr><td>AI推荐理由</td><td>AI 字段捷径</td><td>见 AI-02</td></tr><tr><td>人工确认结论</td><td>单选</td><td>确认录用、备选观察、不录用</td></tr><tr><td>跟进/参训状态</td><td>单选</td><td>待联系、待确认、已报名、在营、已结营、暂不参加、取消、未到场、不适合</td></tr><tr><td>犹豫/改期回流标记</td><td>复选框</td><td>默认未勾选，标记二次激活线索</td></tr><tr><td>最后跟进时间</td><td>日期</td><td><code>YYYY-MM-DD HH:mm</code>，状态或备注变更时更新</td></tr><tr><td>计划到营日期 / 计划离营日期</td><td>日期</td><td><code>YYYY-MM-DD</code></td></tr><tr><td>实际到营日期 / 实际离营日期</td><td>日期</td><td><code>YYYY-MM-DD</code>，办理入住、退房时分别写入</td></tr><tr><td>食宿费收款状态</td><td>单选</td><td>未收、已收、需退补</td></tr><tr><td>是否签约</td><td>复选框</td><td>默认未勾选</td></tr><tr><td>移交业务部门</td><td>单选</td><td>农资、孵化、供应链</td></tr><tr><td>住宿安排</td><td>单选</td><td>待定、需住宿，尚未到营、本次住宿、自理、已退房；新报名默认待定，收款不占床</td></tr><tr><td>预排房间</td><td>单向关联（单选）</td><td>关联「房间主档」；预排时写入，转入当前房间后清空</td></tr><tr><td>床位编号</td><td>文本</td><td>格式如 <code>1号楼-201-01</code>；与本次报名对应，换床更新，撤销预排清空，退房保留</td></tr><tr><td>分房进度</td><td>公式</td><td>区分待确认住宿、待预排、已预排、待分房、已入住、自理、已退房与待核对报名</td></tr><tr><td>排房核对</td><td>公式</td><td>提示报名状态缺失、到营日学员超床、日期异常、停用、性别冲突、同人多期在住及需核对的散客占用</td></tr><tr><td>当前房间</td><td>公式</td><td>仅「本次住宿」且状态为已报名或在营时引用学员主档房号，历史记录不引用当前分配</td></tr><tr><td>日食宿单价 / 食宿差额</td><td>数字 / 公式</td><td>日价按本次报名取值，差额见 FM-07</td></tr><tr><td>防漏预警</td><td>公式</td><td>见 FM-02</td></tr></tbody></table></div>
+<h3 id="prd-sec-4" class="prd-h2">四、P2：应用页面、视图配置与权限</h3>
+<p class="prd-p">通过飞书多维表格应用模式搭建前端页面；<code>原始留资记录</code> 不挂入前端菜单。</p>
+<h4 class="prd-h3">4.1 报名收集表</h4>
+<ul class="prd-list"><li>绑定底表：<code>原始留资记录</code>（收集表视图）。</li><li>填写项：<code>原始姓名</code>（必填）、<code>原始手机号</code>（必填，11 位手机号校验）、<code>原始微信号</code>（选填）、<code>原始身份证号</code>（选填，18 位校验）、<code>农作经验与诉求原文</code>（必填）。</li><li>默认值：<code>来源类型</code> 固定写入「飞书表单」。</li></ul>
+<h4 class="prd-h3">4.2 工作区一：学员管理</h4>
+<div class="prd-table-wrap"><table class="prd-table"><thead><tr><th>视图名称</th><th>绑定底表与类型</th><th>筛选 / 分组 / 排序规则</th><th>显示字段与界面配置</th></tr></thead><tbody><tr><td>今日待办</td><td>招生跟进与参训记录（表格）</td><td>筛选：状态不属于 <code>{已结营, 暂不参加, 取消, 未到场, 不适合}</code> 且（状态为「待联系」或防漏预警不等于「正常」）。<br>排序：防漏预警降序，最后跟进时间升序。</td><td>依次显示：防漏预警、学员姓名、性别、标准化手机号、是否老学员、关联期次、进入近期运营池、AI提炼背景摘要、AI推荐等级、AI推荐理由、人工确认结论、跟进/参训状态、最后跟进时间。<br>隐藏：报名记录ID、收款状态、签约、移交部门、推荐规则。<br>条件填色：含 <code>🔴</code> 整行浅红底，含 <code>🟠</code> 橙标，含 <code>🟡</code> 黄标。</td></tr><tr><td>本期招生</td><td>招生跟进与参训记录（表格）</td><td>筛选：期次状态属于 <code>{招生中, 在营}</code>。<br>分组：一级按「关联期次」，二级按「跟进/参训状态」（异常状态折叠置底）。</td><td>依次显示：学员姓名、是否老学员、AI推荐等级、人工确认结论、计划到营日期、计划离营日期、食宿费收款状态、当前房间、是否签约、移交业务部门、最后跟进时间。<br>顶部挂载「关联期次」单选筛选器（默认全选在运行期次）。</td></tr><tr><td>学员全库</td><td>学员主档（表格）</td><td>无预设筛选；按学员ID降序。</td><td>显示：学员ID、姓名、性别、标准化手机号、微信号、地区、留资状态、是否老学员、是否有农场、农场规模与作物、AI提炼背景摘要、当前运营备注、关联报名记录。<br>顶部挂载「未留资建档」按钮，打开新增表单并预填 <code>留资状态 = 未留资</code>。</td></tr></tbody></table></div>
+<h4 class="prd-h3">4.3 工作区二：住宿管理</h4>
+<h5 class="prd-h4">4.3.1 床位资源排期图（飞书 JS SDK 插件）</h5>
+<div class="prd-table-wrap"><table class="prd-table"><thead><tr><th>配置项</th><th>规格定义</th></tr></thead><tbody><tr><td>数据源</td><td>房间主档、学员主档、招生跟进与参训记录；每条学员住宿条对应一条参训记录。</td></tr><tr><td>时间轴</td><td>默认显示北京时间今天前 7 天至后 7 天（共 15 天），按日分列并标出星期、周末与今天；前/后一周每次移动 7 天，「今天」按钮复位。</td></tr><tr><td>床位轴</td><td>按楼栋、房号、床序号升序排列，每床一行；保留空床，维修停用床位显示斜纹与停用标记（模拟环境 24 间房、72 张固定床，其中 4 张停用）。</td></tr><tr><td>住宿条</td><td>显示姓名与住宿晚数；颜色区分：在住绿、预排蓝、散客黄、已退灰、异常红；同床多段住宿按日横向排列，跨窗部分按边界截取。</td></tr><tr><td>检索与汇总</td><td>支持按楼栋筛选、房号/姓名搜索及切换「今日空床」；顶部显示今日空床数、可用床位数、待排床人数；存在异常时显示「核对」及异常计数。</td></tr><tr><td>待排床列表</td><td>筛选条件：跟进状态为「已报名」或「在营」、住宿安排为「需住宿，尚未到营」、预排房间为空；支持按姓名搜索，显示性别与计划日期。</td></tr><tr><td>新增预排</td><td>从「待排床」选人时，沿用计划起止日期并推荐首张可用床位；点击空白格选人时，以所选床位与日期为床号和入住日，按原计划晚数计算退房日。</td></tr><tr><td>调整与提交</td><td>点击学员条编辑床号与日期；横向拖动改期、纵向拖动换床、拖动左右边缘调整入/退房日；松开后预览变更，点击「保存排期」提交。</td></tr><tr><td>写回规则</td><td><strong>预排</strong>：写入本次报名的床位编号、预排房间、计划到/离营日期；「撤销预排」确认后清空床号与预排房间，返回待排床列表。<br><strong>在住</strong>：更新床位编号，跨房时同步更新学员主档的「当前房间」；调期时写入实际到营日期与计划离营日期，区间须包含今天。</td></tr><tr><td>校验与刷新</td><td>提交前重读最新分配状态，遇床位停用、性别冲突、日期无效、同床/同人时段重叠或原记录已变更时阻止提交；保存后回读结果；支持手动刷新，页面可见且非编辑态每分钟自动刷新。</td></tr><tr><td>边界显示</td><td>有房号但无床号的有效住宿按房内空床暂排并在姓名后标 <code>*</code>；已退房记录与散客条仅支持查看。</td></tr></tbody></table></div>
+<h5 class="prd-h4">4.3.2 房间安排与入住办理视图</h5>
+<div class="prd-table-wrap"><table class="prd-table"><thead><tr><th>视图 / 环节</th><th>规格定义</th></tr></thead><tbody><tr><td>房间安排</td><td>绑定「房间主档」，每间实体房一行；依次显示：房间号、当前学员、散客占床数、剩余床位、房态提示、可用床位、入住性别限制、房型、房间备注、散客预订、房间状态。</td></tr><tr><td>只看有空床</td><td>绑定「房间主档」，筛选：房间状态为「可用」、剩余床位 &gt; 0 且无异常提示。</td></tr><tr><td>待分房</td><td>区分未到营的「待预排」与已确认本次住宿的「待分房」；后者同步进入「学员管理 - 今日待办」。</td></tr><tr><td>本期分房与退房</td><td>绑定「招生跟进与参训记录」，显示：学员、期次、分房进度、住宿安排、床位编号、预排房间、当前房间、排房核对、起止日期及食宿费用。</td></tr><tr><td>入住办理</td><td>将住宿安排改为「本次住宿」；符合 WF-02 的预排自动转入当前房间；未预排者在「房间安排 - 当前学员」选人后再在排期图确认床号。</td></tr><tr><td>现场换房</td><td>在排期图调整床号，或在「学员全库」修改当前房间；单房可关联多名学员，单人同时仅关联 1 个当前房间。</td></tr><tr><td>退房办理</td><td>将本次住宿安排改为「已退房」；按 WF-03 解除当前房间关联，按 WF-04 核算食宿差额；室友、散客及其他期次预排不受影响。</td></tr><tr><td>散客维护</td><td>预订在「散客预订」按组登记；入住时移至「房间备注」并增加「散客占床数」，离店时移除备注并扣减床数；排期图按房号、日期与床数暂排，散客信息在房间表维护。</td></tr></tbody></table></div>
+<h4 class="prd-h3">4.4 工作区三：课程管理</h4>
+<div class="prd-table-wrap"><table class="prd-table"><thead><tr><th>视图名称</th><th>绑定底表与类型</th><th>分组与排序</th><th>显示字段</th></tr></thead><tbody><tr><td>课程矩阵与 AI 规则</td><td>课程（表格）</td><td>按「启用状态」分组</td><td>表 3.1 全部字段</td></tr><tr><td>开班排期与名额</td><td>课程期次（表格）</td><td>按「期次状态」分组，开营日期降序</td><td>表 3.2 全部字段</td></tr></tbody></table></div>
+<h4 class="prd-h3">4.5 角色权限矩阵</h4>
+<div class="prd-table-wrap"><table class="prd-table"><thead><tr><th>角色</th><th>可见工作区</th><th>表级与行级权限</th><th>列级与安全限制</th></tr></thead><tbody><tr><td>基地运营（2 人）</td><td>学员管理、住宿管理、课程管理</td><td>除「原始留资记录」外全表可增删改；原始留资记录仅查看</td><td>原始留资记录全列只读，禁止删除</td></tr><tr><td>基地负责人韩齐</td><td>学员管理、住宿管理、课程管理</td><td>「课程」「课程期次」可增改；其余 4 表仅查看与评论</td><td>无隐藏列</td></tr><tr><td>合作宿管绿手指</td><td>仅「住宿管理」脱敏视图</td><td>仅查看指定共用房的房号、房型、容量与余床；仅可维护本方散客占用，其余只读或不可见</td><td>禁止访问学员关联、报名、联系方式、证件及农业资料；未验证行列隔离生效前不开放共享，由基地运营代填</td></tr></tbody></table></div>
+<h3 id="prd-sec-5" class="prd-h2">五、P3：公式、自动化流程、AI 配置与验收标准</h3>
+<h4 class="prd-h3">5.1 公式与计算口径</h4>
+<ul class="prd-list"><li><strong>FM-01（学员主档 · 是否老学员）</strong>：<code>关联报名记录</code> 中存在任意一条 <code>跟进/参训状态 = &quot;已结营&quot;</code> 返回「是」，否则返回「否」。</li><li><strong>FM-02（招生跟进表 · 防漏预警）</strong>：</li><li class="sub-li">状态属于 <code>{已结营, 暂不参加, 取消, 未到场, 不适合}</code> →「正常」；</li><li class="sub-li">状态为「已报名」或「在营」、住宿安排为「本次住宿」且当前房间为空 →「🟠 待分房」（自理、待定、已退房及其他期次不提醒）；</li><li class="sub-li">状态为「待确认」且 <code>TODAY() - IF(ISBLANK(最后跟进时间), 创建时间, 最后跟进时间) &gt; 3</code> →「🔴 待确认超3天」；</li><li class="sub-li">状态为「待联系」且 <code>(NOW() - 创建时间) * 24 &gt; 24</code> →「🔴 新留资超24h」；</li><li class="sub-li">状态为「待联系」→「🟡 新留资待联系」；</li><li class="sub-li">其余 →「正常」。</li><li><strong>FM-03（房间主档 · 可用床位）</strong>：<code>房间状态 = &quot;维修停用&quot;</code> 时为 <code>0</code>，否则取 <code>固定床位数</code>；加床能力仅作参考提示。</li><li><strong>FM-04（房间主档 · 剩余床位）</strong>：<code>可用床位 - 当前学员人数 - 散客占床数</code>；空值按 <code>0</code> 计，房间备注不参与计算。</li><li><strong>FM-05（房间主档 · 房态提示）</strong>：优先输出异常（维修仍有人、床数输入错误、超员、同人多房、已知学员性别冲突）；无异常时依次判定：维修空房显示「停用」、余床为 <code>0</code> 显示「满房」、无人显示「空房」、其余显示「可住」。散客性别由现场核对。</li><li><strong>FM-06（招生跟进表 · 食宿天数）</strong>：<code>实际离营日期 - 实际到营日期</code>，退房当日不重复计费；日期缺失留空，日期倒置输出核实提示。</li><li><strong>FM-07（招生跟进表 · 食宿差额）</strong>：<code>(实际食宿天数 - 计划食宿天数) × 本次报名日食宿单价</code>。</li><li><strong>排期区间与重叠口径</strong>：入住日计入，退房日不计入（左闭右开）。预排取计划起止日，在住取实际到营日与计划离营日，已退房取实际起止日。同床或同人满足「新入住日 &lt; 原退房日 且 新退房日 &gt; 原入住日」判定重叠；同日退房与入住允许接续。</li><li><strong>排期图今日空床口径</strong>：可用床位总数减去当日被学员或散客占用的去重床位数（含当日有效预排）；超期未退的在住记录占用至当日结束并显示核对提示。</li></ul>
+<h4 class="prd-h3">5.2 自动化流程定义</h4>
+<div class="prd-table-wrap"><table class="prd-table"><thead><tr><th>编号</th><th>触发条件</th><th>校验与分支</th><th>执行动作</th></tr></thead><tbody><tr><td>WF-01</td><td>「原始留资记录」新增记录（<code>来源类型 = 飞书表单</code>）</td><td>按标准化手机号查找「学员主档」</td><td>未匹配：新建学员主档（<code>留资状态 = 已留资</code>），回写关联学员与 <code>合并状态 = 独立建档</code>。<br>已匹配：回写关联学员与 <code>合并状态 = 自动合并</code>（姓名不一致时标为 <code>待人工核对</code>）。<br>通用：在「招生跟进表」为当前招生中默认期次新增 1 条「待联系」记录。</td></tr><tr><td>WF-02</td><td>状态为已报名或在营，住宿安排变更为「本次住宿」</td><td>核对日期、预排及本人是否已有房间</td><td>写入实际到营日期；符合条件时将预排转为当前房间，未预排者保留在待分房。报名与收款不自动占床。</td></tr><tr><td>WF-03</td><td>住宿安排由「本次住宿」改为已退房、自理或撤回</td><td>检查该学员是否无其他有效现场住宿</td><td>仅解除该学员的当前房间关联，不影响室友与散客。</td></tr><tr><td>WF-03B</td><td>报名状态变更为「取消」或「未到场」</td><td>区分预排与在住状态</td><td>清空预排房号；若在住且无其他有效现场住宿，解除当前房间关联。</td></tr><tr><td>WF-04</td><td>住宿安排变更为「已退房」</td><td>检查到离营日期与日单价</td><td>实际离营日期为空时补填当天；食宿差额非零时将收款状态更新为「需退补」。换房不触发核账，不自动发起退款。</td></tr><tr><td>WF-05</td><td>房间主档「房态提示」由正常变更为异常</td><td>正常状态含空房、可住、满房、停用</td><td>房间行内显示异常原因；模拟环境关闭外发，正式环境向运营发送含房号与异常原因的提醒。</td></tr><tr><td>WF-06</td><td>定时触发：每日 <code>09:00</code></td><td>统计「招生跟进表」中 <code>防漏预警 ≠ 正常</code> 的条数 <code>N</code></td><td><code>N &gt; 0</code> 时向运营群发送 1 条汇总卡片（分列 <code>🔴/🟠/🟡</code> 数量及今日待办链接）；<code>N = 0</code> 不发送。</td></tr><tr><td>WF-07</td><td>招生跟进表「移交业务部门」由空变更为农资/孵化/供应链</td><td>按选定部门匹配 P0-03 接收人</td><td>向对应接口人发送飞书卡片，包含学员姓名、地区、标准化手机号、农场规模与作物、AI摘要、签约状态及期次。</td></tr></tbody></table></div>
+<h4 class="prd-h3">5.3 AI 字段捷径与飞书 Aily 配置</h4>
+<ul class="prd-list"><li><strong>AI-01（学员主档 · AI提炼背景摘要）</strong>：读取地区、职业、是否有农场、农作年限、农场规模与作物及原始诉求；仅在关联报名单 <code>进入近期运营池 = true</code> 时触发；输出单句中文（≤ 35 字，含地区/身份、规模与作物、核心诉求），不得补充原文未提及信息。</li><li><strong>AI-02（招生跟进表 · AI推荐等级与理由）</strong>：读取背景摘要、是否老学员及所属课程的「目标学员推荐规则」；仅在 <code>进入近期运营池 = true</code> 时触发；等级限定四选一（推荐/备选/不推荐/信息不足），理由 ≤ 40 字。</li><li><strong>飞书 Aily</strong>：仅授予 6 张底表的<strong>只读</strong>权限，挂载至飞书侧边栏与运营群；支持按期次/状态/性别汇总学员、按房号查当前余床（不推算未来或历史房态），以及基于学员摘要生成企微跟进、开营通知与退补费话术。</li></ul>
+<h4 class="prd-h3">5.4 验收测试用例</h4>
+<ol class="prd-ol"><li><strong>留资判重</strong>：新手机号与老学员手机号各提交 1 次收集表；原始留资新增 2 条，学员主档仅新增 1 条，招生跟进表新增 2 条并出现在今日待办。</li><li><strong>多课并行</strong>：同时存在「招生中」与「在营」两个期次；本期招生按一级分组「关联期次」分区展示，顶部筛选器可单选切换。</li><li><strong>排期与接住</strong>：默认展示 15 天、72 行床位、68 张可用床位；1 号楼 201 房 01 床 12 月 22–24 日与 24–30 日显示两段住宿条，后段提前至 23 日时阻止保存。</li><li><strong>预排与调整</strong>：从待排床选人保存后待排人数减 1；换床、改期、调晚数刷新后与报名表字段一致；撤销后待排人数恢复；停用床、性别冲突及同人重叠占床均阻止保存。</li><li><strong>AI 门控与抽检</strong>：20 条测试记录中，未勾选入池的 10 条 AI 触发次数为 0；已勾选的 10 条输出符合字数与枚举规范，经 2 名运营及韩齐确认。</li><li><strong>权限隔离</strong>：具备权限后以测试宿管账号登录，仅可维护本方散客占用，不可查看或打开学员关联及隐私列，不可修改学员名单、容量或房间状态；若隔离未生效，维持由基地运营代填。</li><li><strong>入住与退房</strong>：预排转入住保留床号；跨房后原房余床 +1、目标房余床 -1；日价 100 元提前 1 天退房时差额为 <code>-100</code> 元；退房仅释放本人当前床位，室友与下期预排不变。</li><li><strong>散客与房态</strong>：登记 1 组 2 床散客预订，排期图在对应日期生成 2 条暂排记录；转入住后现场余床减 2，离店后恢复。</li></ol>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ==================== 调研报告图2正交连线脚本 ==================== -->
+  <script>
+    
+    /**
+     * 动态绘制图 2（运营团队详细业务流程图）的正交箭头连线
+     * 规则：严格基于各阶段 <tr> 行边界的留白通道走折线，确保任何线条绝不压盖文字框
+     */
+    (function () {
+      const wrap = document.getElementById("matrixWrap");
+      const svg = document.getElementById("connectorSvg");
+      const table = document.getElementById("matrixTable");
+      if (!wrap || !svg || !table) return;
+
+      const NS = "http://www.w3.org/2000/svg";
+
+      function getRect(id) {
+        const el = document.getElementById(id);
+        if (!el) return null;
+        const wRect = wrap.getBoundingClientRect();
+        const r = el.getBoundingClientRect();
+        return {
+          left: r.left - wRect.left,
+          right: r.right - wRect.left,
+          top: r.top - wRect.top,
+          bottom: r.bottom - wRect.top,
+          cx: r.left - wRect.left + r.width / 2,
+          cy: r.top - wRect.top + r.height / 2,
+          w: r.width,
+          h: r.height
+        };
+      }
+
+      function getRowBounds(rowIndex) {
+        const rows = table.querySelectorAll("tbody tr");
+        const row = rows[rowIndex];
+        if (!row) return null;
+        const wRect = wrap.getBoundingClientRect();
+        const r = row.getBoundingClientRect();
+        return {
+          top: r.top - wRect.top,
+          bottom: r.bottom - wRect.top
+        };
+      }
+
+      // 将折线点数组转为带小圆角的 SVG path 字符串
+      function buildRoundedPath(points, radius = 6) {
+        if (points.length < 2) return "";
+        let d = `M ${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`;
+        for (let i = 1; i < points.length - 1; i++) {
+          const p0 = points[i - 1];
+          const p1 = points[i];
+          const p2 = points[i + 1];
+          const dx1 = p1[0] - p0[0];
+          const dy1 = p1[1] - p0[1];
+          const dx2 = p2[0] - p1[0];
+          const dy2 = p2[1] - p1[1];
+          const len1 = Math.hypot(dx1, dy1);
+          const len2 = Math.hypot(dx2, dy2);
+          const r = Math.min(radius, len1 / 2, len2 / 2);
+          if (r < 0.5) {
+            d += ` L ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`;
+            continue;
+          }
+          const x1 = p1[0] - (dx1 / len1) * r;
+          const y1 = p1[1] - (dy1 / len1) * r;
+          const x2 = p1[0] + (dx2 / len2) * r;
+          const y2 = p1[1] + (dy2 / len2) * r;
+          d += ` L ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${p1[0].toFixed(1)} ${p1[1].toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+        }
+        const last = points[points.length - 1];
+        d += ` L ${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
+        return d;
+      }
+
+      function addPath(points, opts = {}) {
+        const path = document.createElementNS(NS, "path");
+        path.setAttribute("d", buildRoundedPath(points, opts.radius ?? 6));
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", opts.dashed ? "#2f6f55" : "#475569");
+        path.setAttribute("stroke-width", opts.dashed ? "1.35" : "1.4");
+        if (opts.dashed) path.setAttribute("stroke-dasharray", "4 3");
+        path.setAttribute("marker-end", opts.dashed ? "url(#arrowSync)" : "url(#arrowMain)");
+        if (opts.both) {
+          path.setAttribute("marker-start", opts.dashed ? "url(#arrowSync)" : "url(#arrowMain)");
+        }
+        svg.appendChild(path);
+      }
+
+      function drawAll() {
+        const defs = svg.querySelector("defs");
+        svg.innerHTML = "";
+        if (defs) svg.appendChild(defs);
+
+        const wRect = wrap.getBoundingClientRect();
+        svg.setAttribute("width", Math.ceil(wRect.width));
+        svg.setAttribute("height", Math.ceil(wRect.height));
+
+        const row0 = getRowBounds(0);
+        const row1 = getRowBounds(1);
+        const row2 = getRowBounds(2);
+        const row3 = getRowBounds(3);
+        const row4 = getRowBounds(4);
+
+        // 1. 同列垂直顺序连接（紧邻上下块）
+        const verticalPairs = [
+          ["n03", "n04"], ["n04", "n05"], ["n05", "n06"],
+          ["n07", "n08"], ["n08", "n09"], ["n09", "n11"],
+          ["n10b", "n12"], ["n12", "n13"],
+          ["n16", "n17"], ["n17", "n18"], ["n18", "n19"], ["n19", "n20"],
+          ["n21", "n22b"],
+          ["n22", "n24"], ["n24", "n25"]
+        ];
+        verticalPairs.forEach(([aId, bId]) => {
+          const a = getRect(aId), b = getRect(bId);
+          if (!a || !b) return;
+          addPath([[a.cx, a.bottom + 1], [b.cx, b.top - 2]]);
+        });
+
+        // 2. 阶段 1：01 → 02 → 03（跨列往返）
+        const n01 = getRect("n01"), n02 = getRect("n02"), n03 = getRect("n03");
+        if (n01 && n02) {
+          const midX = (n01.right + n02.left) / 2;
+          addPath([[n01.right + 1, n01.cy], [midX, n01.cy], [midX, n02.cy - 6], [n02.left - 2, n02.cy - 6]]);
+        }
+        if (n02 && n03) {
+          const midX = (n03.right + n02.left) / 2;
+          addPath([[n02.left - 1, n02.cy + 12], [midX, n02.cy + 12], [midX, n03.cy], [n03.right + 2, n03.cy]]);
+        }
+
+        // 3. 阶段 1 → 阶段 2：06 → 07（严格走阶段 1 底部留白通道）
+        const n06 = getRect("n06"), n07 = getRect("n07");
+        if (n06 && n07 && row0) {
+          const gutterY = row0.bottom - 8;
+          addPath([[n06.cx, n06.bottom + 1], [n06.cx, gutterY], [n07.cx, gutterY], [n07.cx, n07.top - 2]]);
+        }
+
+        // 4. 阶段 2：08 → 10 → 10' 以及 11 → 10'
+        const n08 = getRect("n08"), n10 = getRect("n10"), n10b = getRect("n10b"), n11 = getRect("n11");
+        if (n08 && n10) {
+          const midX = (n08.right + n10.left) / 2;
+          addPath([[n08.right + 1, n08.cy], [midX, n08.cy], [midX, n10.cy], [n10.left - 2, n10.cy]]);
+        }
+        if (n10 && n10b) {
+          const midX = (n10.right + n10b.left) / 2;
+          addPath([[n10.right + 1, n10.cy], [midX, n10.cy], [midX, n10b.cy], [n10b.left - 2, n10b.cy]]);
+        }
+        if (n11 && n10b && n10) {
+          // 11（未留资）虚线同步至 10'（汇总总表），经第 4 列下方空白及列间通道绕行
+          const midX = (n10.right + n10b.left) / 2;
+          addPath(
+            [[n11.right + 1, n11.cy], [midX, n11.cy], [midX, n10b.cy + 14], [n10b.left - 2, n10b.cy + 14]],
+            { dashed: true }
+          );
+        }
+
+        // 5. 阶段 2 → 阶段 3：13 → 14（严格走阶段 2 底部留白通道，完全避开 11 文本块）
+        const n13 = getRect("n13"), n14 = getRect("n14");
+        if (n13 && n14 && row1) {
+          const gutterY = row1.bottom - 8;
+          addPath([[n13.cx, n13.bottom + 1], [n13.cx, gutterY], [n14.cx, gutterY], [n14.cx, n14.top - 2]]);
+        }
+
+        // 6. 阶段 3：14 → 15 → 16 以及 16-19 ↔ 16'-19'（高频同步）
+        const n15 = getRect("n15"), n16 = getRect("n16"), n16b = getRect("n16b"), n18 = getRect("n18");
+        if (n14 && n15) {
+          const midX = (n14.right + n15.left) / 2;
+          addPath([[n14.right + 1, n14.cy], [midX, n14.cy], [midX, n15.cy - 6], [n15.left - 2, n15.cy - 6]]);
+        }
+        if (n15 && n16) {
+          const midX = (n16.right + n15.left) / 2;
+          addPath([[n15.left - 1, n15.cy + 12], [midX, n15.cy + 12], [midX, n16.cy], [n16.right + 2, n16.cy]]);
+        }
+        if (n18 && n16b) {
+          const midX = (n18.right + n16b.left) / 2;
+          addPath(
+            [[n18.right + 2, n18.cy], [midX, n18.cy], [midX, n16b.cy], [n16b.left - 2, n16b.cy]],
+            { dashed: true, both: true }
+          );
+        }
+
+        // 7. 阶段 3 → 阶段 4：20 → 21（严格走阶段 3 底部留白通道）以及 21' → 21
+        const n20 = getRect("n20"), n21 = getRect("n21"), n21b = getRect("n21b");
+        if (n20 && n21 && row2) {
+          const gutterY = row2.bottom - 8;
+          addPath([[n20.cx, n20.bottom + 1], [n20.cx, gutterY], [n21.cx, gutterY], [n21.cx, n21.top - 2]]);
+        }
+        if (n21b && n21) {
+          const midX = (n21b.right + n21.left) / 2;
+          addPath(
+            [[n21b.right + 1, n21b.cy], [midX, n21b.cy], [midX, n21.cy], [n21.left - 2, n21.cy]],
+            { dashed: true }
+          );
+        }
+
+        // 8. 阶段 4：21 → 22，22 ↔ 22'，23 ↔ 24，25 → 26
+        const n22 = getRect("n22"), n22b = getRect("n22b"), n23 = getRect("n23"), n24 = getRect("n24"), n25 = getRect("n25"), n26 = getRect("n26");
+        if (n21 && n22) {
+          const midX = (n21.right + n22.left) / 2;
+          addPath([[n21.right + 1, n21.cy], [midX, n21.cy], [midX, n22.cy - 8], [n22.left - 2, n22.cy - 8]]);
+        }
+        if (n22 && n22b) {
+          const midX = (n22b.right + n22.left) / 2;
+          addPath(
+            [[n22.left - 2, n22.cy + 14], [midX, n22.cy + 14], [midX, n22b.cy], [n22b.right + 2, n22b.cy]],
+            { dashed: true, both: true }
+          );
+        }
+        if (n23 && n24 && n22b) {
+          // 23 与 24 跨列协同，从 23 底部经 22' 下方空白和第 5/6 列间通道连入 24
+          const midY = Math.max(n23.bottom, n22b.bottom) + 12;
+          const xGutter = (n22b.right + n24.left) / 2;
+          addPath(
+            [[n23.cx, n23.bottom + 2], [n23.cx, midY], [xGutter, midY], [xGutter, n24.cy], [n24.left - 2, n24.cy]],
+            { dashed: true, both: true }
+          );
+        }
+        if (n25 && n26 && row3) {
+          // 25（第 6 列）→ 26（第 2 列），严格走阶段 4 底部留白通道往左连入 26 底部
+          const rowBottomY = row3.bottom - 8;
+          addPath([[n25.cx, n25.bottom + 1], [n25.cx, rowBottomY], [n26.cx, rowBottomY], [n26.cx, n26.bottom + 2]]);
+        }
+
+        // 9. 阶段 4 → 阶段 5：25 → 27（现场收尾），27 ↔ 27'，27' → 28
+        const n27 = getRect("n27"), n27b = getRect("n27b"), n28 = getRect("n28");
+        if (n25 && n27) {
+          // 从 25 右侧略偏移连至 27 顶部，避免与 25→26 重叠
+          const xLine = n25.cx + 18;
+          addPath([[xLine, n25.bottom + 1], [xLine, n27.top - 2]]);
+        }
+        if (n27 && n27b && row4) {
+          // 27（第 6 列）↔ 27'（第 3 列），严格走阶段 5 顶部留白通道
+          const topY = row4.top + 8;
+          addPath(
+            [[n27.cx, n27.top - 2], [n27.cx, topY], [n27b.cx, topY], [n27b.cx, n27b.top - 2]],
+            { dashed: true, both: true }
+          );
+        }
+        if (n27b && n28) {
+          if (Math.abs(n27b.cy - n28.cy) < 4) {
+            addPath([[n27b.right + 1, n28.cy], [n28.left - 2, n28.cy]]);
+          } else {
+            const midX = (n27b.right + n28.left) / 2;
+            addPath([[n27b.right + 1, n27b.cy], [midX, n27b.cy], [midX, n28.cy], [n28.left - 2, n28.cy]]);
+          }
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        drawAll();
+        setTimeout(drawAll, 150);
+      });
+      window.addEventListener("resize", drawAll);
+    })();
+  
+  </script>
+
+  <!-- ==================== 缩放、需求框跳转与导览高亮脚本 ==================== -->
+  <script>
+    function setErZoom(mode, btn) {
+      const wrap = document.getElementById('erWrap');
+      if (!wrap) return;
+      wrap.classList.remove('zoom-100', 'zoom-125');
+      if (mode === '100') wrap.classList.add('zoom-100');
+      if (mode === '125') wrap.classList.add('zoom-125');
+      document.querySelectorAll('.zoom-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function jumpPrd(targetId) {
+      const box = document.getElementById('prdScrollBody');
+      const el = document.getElementById(targetId);
+      if (!box || !el) return;
+      const viewer = document.getElementById('prdViewer');
+      if (viewer && viewer.classList.contains('expanded')) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        const top = el.offsetTop - box.offsetTop - 12;
+        box.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
+    }
+
+    function togglePrdExpand() {
+      const viewer = document.getElementById('prdViewer');
+      const btn = document.getElementById('prdExpandBtn');
+      if (!viewer || !btn) return;
+      const expanded = viewer.classList.toggle('expanded');
+      btn.textContent = expanded ? '收起为滚动框' : '展开全部';
+    }
+  </script>
+</body>
+</html>
